@@ -1,0 +1,18 @@
+{
+  "name": "MBI Revision Hub",
+  "short_name": "MBI Revision",
+  "description": "Offline-ready medical study portal with interactive study suites, MCQ/SAQ banks, exam simulators, and printable PDFs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F8FA",
+  "theme_color": "#0B6E7F",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B6E7F'/%3E%3Cpath d='M22 104h30l14-44 20 82 22-96 18 58h44' fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

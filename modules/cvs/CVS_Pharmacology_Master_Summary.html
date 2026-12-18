@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CVS Pharmacology Master Summary — 24-Sheet Reference Atlas</title>
+<style>
+
+:root {
+  --paper: #F1F5F9;
+  --sheet: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --ink: #0C1B24;
+  --ink-2: #243845;
+  --ink-mut: #4A606E;
+  --border: #CBD5E1;
+  --border-strong: #94A3B8;
+  --teal: #0A4D5C;
+  --teal-mid: #0E7490;
+  --teal-wash: #E6F4F7;
+  --sig: #A61B34;
+  --sig-wash: #FDF1F3;
+  --amb: #9A4E06;
+  --amb-wash: #FEF7EC;
+  --em: #0B6B4F;
+  --em-wash: #ECF8F3;
+  --shadow: 0 6px 24px rgba(12, 27, 36, 0.09);
+
+  /* Adaptive SVG semantic tokens */
+  --svg-bg: #F8FAFC;
+  --svg-surf: #FFFFFF;
+  --svg-ink: #0C1B24;
+  --svg-mut: #475569;
+  --svg-grid: #CBD5E1;
+  --svg-teal: #0A4D5C;
+  --svg-teal-bg: #E6F4F7;
+  --svg-sig: #A61B34;
+  --svg-sig-bg: #FDF1F3;
+  --svg-amb: #9A4E06;
+  --svg-amb-bg: #FEF7EC;
+  --svg-em: #0B6B4F;
+  --svg-em-bg: #ECF8F3;
+
+  --cov-bg1: #0A2E38;
+  --cov-bg2: #0F4C5C;
+  --cov-panel: #103A46;
+  --cov-hub: #164E5E;
+  --cov-node: #0D303B;
+  --cov-border: #2C6E7E;
+  --amber-bright: #F59E0B;
+
+  --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', monospace;
+}
+
+[data-theme="dark"] {
+  --paper: #0B1117;
+  --sheet: #131B24;
+  --surface-2: #1A2431;
+  --ink: #F1F5F9;
+  --ink-2: #CBD5E1;
+  --ink-mut: #94A3B8;
+  --border: #2B394A;
+  --border-strong: #475569;
+  --teal: #22B8CF;
+  --teal-mid: #38BDF8;
+  --teal-wash: #102A33;
+  --sig: #FB7185;
+  --sig-wash: #3B121E;
+  --amb: #FBBF24;
+  --amb-wash: #33250B;
+  --em: #34D399;
+  --em-wash: #0D2E25;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+  --svg-bg: #0E1620;
+  --svg-surf: #16202C;
+  --svg-ink: #F1F5F9;
+  --svg-mut: #94A3B8;
+  --svg-grid: #334155;
+  --svg-teal: #22B8CF;
+  --svg-teal-bg: #102A33;
+  --svg-sig: #FB7185;
+  --svg-sig-bg: #3B121E;
+  --svg-amb: #FBBF24;
+  --svg-amb-bg: #33250B;
+  --svg-em: #34D399;
+  --svg-em-bg: #0D2E25;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.38;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Sticky Interactive Toolbar (Screen Only) */
+.atlas-nav {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 0.45rem 0.9rem;
+}
+.atlas-nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.brand-grp { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.brand-tag {
+  background: var(--sig);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 0.22rem 0.46rem;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+}
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 0.94rem; white-space: nowrap; }
+.jump-pills { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+.jpill {
+  padding: 0.24rem 0.52rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.jpill:hover { border-color: var(--teal); color: var(--teal); }
+.tool-grp { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.search-box {
+  padding: 0.26rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8rem;
+  width: 170px;
+}
+.btn {
+  padding: 0.26rem 0.56rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-strong); }
+.btn.is-on { background: var(--teal-wash); border-color: var(--teal); color: var(--teal); }
+.btn-prim { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+[data-theme="dark"] .btn-prim { color: #0B1117; }
+mark.hit { background: #FDE047; color: #0F172A; padding: 0 2px; border-radius: 2px; }
+mark.hit.cur { background: #F97316; color: #FFFFFF; }
+
+/* Sheet Deck Wrapper */
+.deck {
+  padding: 1rem 0.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+/* Landscape A4 Exact Sheet */
+.sheet {
+  width: 297mm;
+  height: 210mm;
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  page-break-after: always;
+  break-after: page;
+}
+.sheet:last-of-type { page-break-after: auto; break-after: auto; }
+
+.sheet-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7.5mm 7mm 6.5mm 9mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3mm;
+  position: relative;
+}
+
+/* Right-Edge Clickable Thumb-Index Spine */
+.spine-rail {
+  width: 15mm;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.spine-tab {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 7.2pt;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-mut);
+  border-bottom: 1px solid var(--border);
+  padding: 2px;
+  transition: opacity 0.15s;
+}
+.spine-tab:last-child { border-bottom: none; }
+.spine-tab.is-active {
+  color: #FFFFFF;
+}
+
+/* Cover Sheet */
+.sheet-cover {
+  background: linear-gradient(135deg, var(--cov-bg1) 0%, var(--cov-bg2) 100%);
+  color: #FFFFFF;
+  border-color: #164E5E;
+}
+.cover-grid {
+  width: 100%;
+  height: 100%;
+  padding: 9mm 10mm;
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: 8mm;
+  align-items: center;
+}
+.cov-eyebrow {
+  display: inline-block;
+  font-size: 8.5pt;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-bright);
+  margin-bottom: 3mm;
+}
+.cov-h1 {
+  font-family: var(--font-display);
+  font-size: 30pt;
+  line-height: 1.04;
+  font-weight: 800;
+  margin: 0 0 3.5mm;
+  letter-spacing: -0.02em;
+}
+.cov-sub {
+  font-size: 10.5pt;
+  color: #DCEEF3;
+  margin: 0 0 5mm;
+  line-height: 1.45;
+}
+.cov-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.8mm;
+  margin-bottom: 5mm;
+}
+.cov-kpi {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-left: 3.5px solid var(--amber-bright);
+  border-radius: 6px;
+  padding: 2.5mm 3mm;
+}
+.cov-kpi-val { font-family: var(--font-mono); font-size: 12.5pt; font-weight: 800; color: #FFFFFF; }
+.cov-kpi-lbl { font-size: 7.5pt; color: #CBD5E1; text-transform: uppercase; letter-spacing: 0.05em; }
+.cov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+  font-size: 7.8pt;
+  color: #E2E8F0;
+}
+.cov-pill {
+  padding: 1mm 2.4mm;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.cov-foot {
+  margin-top: 4.5mm;
+  font-size: 7.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+.cover-map { width: 100%; height: auto; max-height: 186mm; display: block; }
+
+/* Sheet Header & Banner */
+.sh-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 4mm;
+  border-bottom: 2px solid var(--accent-grp, var(--teal));
+  padding-bottom: 1.8mm;
+}
+.sh-eyebrow {
+  font-size: 7.2pt;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-grp, var(--teal));
+}
+.sh-h1 {
+  font-family: var(--font-display);
+  font-size: 13.5pt;
+  font-weight: 800;
+  margin: 0.4mm 0 0;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.sh-pg {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: var(--ink-mut);
+  white-space: nowrap;
+}
+.sh-banner {
+  background: var(--teal-wash);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent-grp, var(--teal));
+  border-radius: 5px;
+  padding: 2mm 3mm;
+  font-size: 8.2pt;
+  line-height: 1.32;
+  color: var(--ink-2);
+}
+
+/* Tables */
+.tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 5px; }
+table.atlas-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.85pt;
+  line-height: 1.28;
+}
+table.atlas-tbl thead th {
+  background: var(--accent-grp, var(--teal));
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.65mm 2.2mm;
+  font-size: 7.8pt;
+  border-right: 1px solid rgba(255,255,255,0.18);
+}
+table.atlas-tbl thead th:last-child { border-right: none; }
+table.atlas-tbl tbody td {
+  padding: 1.55mm 2.2mm;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+table.atlas-tbl tbody td:last-child { border-right: none; }
+table.atlas-tbl tbody tr:nth-child(even) { background: var(--surface-2); }
+
+.subtable-wrap { margin-top: 1mm; }
+.subtable-title {
+  font-size: 8pt;
+  font-weight: 800;
+  color: var(--accent-grp, var(--teal));
+  margin-bottom: 1mm;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sub-note { font-size: 7.2pt; color: var(--ink-mut); font-weight: 600; }
+
+/* Inline Semantic Badges & Recall Pills */
+.bk-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 800;
+  padding: 0.2mm 1mm;
+  border-radius: 3px;
+  background: var(--amb-wash);
+  color: var(--amb);
+  border: 1px solid var(--amb);
+  vertical-align: 0.5px;
+  letter-spacing: 0.03em;
+}
+.var-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-weight: 800;
+  padding: 0.2mm 1.1mm;
+  border-radius: 3px;
+  background: var(--sig-wash);
+  color: var(--sig);
+  border: 1px solid var(--sig);
+}
+.rk {
+  background: var(--teal-wash);
+  border-bottom: 1px dashed var(--teal-mid);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+body.recall-blur .rk { filter: blur(4.2px); cursor: pointer; user-select: none; }
+body.recall-blur .rk.peek { filter: none; user-select: text; }
+body.highlight-book .bk-tag { background: var(--amb); color: #FFFFFF; }
+body.hide-book .bk-tag { display: none; }
+
+/* Vector Diagram Holder */
+.svg-holder { width: 100%; margin: 0.5mm 0; }
+.atlas-svg { width: 100%; height: auto; display: block; }
+
+/* Callout Box */
+.sh-callout {
+  border-radius: 5px;
+  padding: 1.8mm 2.8mm;
+  border: 1px solid var(--border);
+  border-left-width: 3.5px;
+  font-size: 7.9pt;
+  line-height: 1.3;
+}
+.sh-callout.trap { background: var(--sig-wash); border-left-color: var(--sig); }
+.sh-callout.trap .sh-ct { color: var(--sig); }
+.sh-callout.pearl { background: var(--em-wash); border-left-color: var(--em); }
+.sh-callout.pearl .sh-ct { color: var(--em); }
+.sh-ct { font-weight: 800; font-size: 7.3pt; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.5mm; }
+
+/* Footer */
+.sh-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7pt;
+  color: var(--ink-mut);
+  border-top: 1px solid var(--border);
+  padding-top: 1.2mm;
+}
+
+/* Mobile Responsive Override (Screen <= 900px) */
+@media screen and (max-width: 900px) {
+  .deck { padding: 0.5rem; gap: 0.85rem; }
+  .sheet {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    border-radius: 8px;
+  }
+  .spine-rail { display: none; }
+  .sheet-main { padding: 0.85rem; gap: 0.65rem; }
+  .cover-grid { grid-template-columns: 1fr; padding: 1rem; gap: 0.9rem; }
+  .cov-h1 { font-size: 1.75rem; }
+  .atlas-tbl { min-width: 660px; font-size: 0.8rem; }
+  .search-box { width: 130px; }
+}
+
+/* PDF / Print Mode — Strict 297mm x 210mm Landscape A4 + Force Crisp Light Ink */
+@page { size: A4 landscape; margin: 0; }
+body.pdf-mode { background: #FFFFFF !important; }
+body.pdf-mode .atlas-nav { display: none !important; }
+body.pdf-mode .deck { padding: 0 !important; gap: 0 !important; }
+body.pdf-mode .sheet { box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+body.pdf-mode .tbl-wrap { overflow: visible !important; }
+
+@media print {
+  :root, [data-theme="dark"] {
+    --paper: #FFFFFF !important;
+    --sheet: #FFFFFF !important;
+    --surface-2: #F8FAFC !important;
+    --ink: #0C1B24 !important;
+    --ink-2: #243845 !important;
+    --ink-mut: #4A606E !important;
+    --border: #CBD5E1 !important;
+    --border-strong: #94A3B8 !important;
+    --teal: #0A4D5C !important;
+    --teal-mid: #0E7490 !important;
+    --teal-wash: #E6F4F7 !important;
+    --sig: #A61B34 !important;
+    --sig-wash: #FDF1F3 !important;
+    --amb: #9A4E06 !important;
+    --amb-wash: #FEF7EC !important;
+    --em: #0B6B4F !important;
+    --em-wash: #ECF8F3 !important;
+    --svg-bg: #F8FAFC !important;
+    --svg-surf: #FFFFFF !important;
+    --svg-ink: #0C1B24 !important;
+    --svg-mut: #475569 !important;
+    --svg-grid: #CBD5E1 !important;
+    --svg-teal: #0A4D5C !important;
+    --svg-teal-bg: #E6F4F7 !important;
+    --svg-sig: #A61B34 !important;
+    --svg-sig-bg: #FDF1F3 !important;
+    --svg-amb: #9A4E06 !important;
+    --svg-amb-bg: #FEF7EC !important;
+    --svg-em: #0B6B4F !important;
+    --svg-em-bg: #ECF8F3 !important;
+  }
+  body { background: #FFFFFF !important; margin: 0 !important; }
+  .no-print, .atlas-nav { display: none !important; }
+  .deck { padding: 0 !important; gap: 0 !important; display: block !important; }
+  .sheet {
+    width: 297mm !important;
+    height: 210mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  body.recall-blur .rk { filter: none !important; }
+  .tbl-wrap { overflow: visible !important; }
+}
+
+</style>
+<script>
+(function(){
+  const mem = Object.create(null);
+  let hasLS = false;
+  try { window.localStorage.setItem('__pm_t','1'); window.localStorage.removeItem('__pm_t'); hasLS = true; } catch(e) {}
+  window.__PM_STORE__ = {
+    getItem: function(k){ if(hasLS){ try{ return window.localStorage.getItem(k); }catch(e){} } return mem[k] || null; },
+    setItem: function(k, v){ mem[k] = String(v); if(hasLS){ try{ window.localStorage.setItem(k, String(v)); }catch(e){} } }
+  };
+  const KEY = "cvs_share_theme";
+  const isPdfMode = (window.location.search || '').indexOf('pdf=1') !== -1;
+  function applyTheme(t){
+    const eff = isPdfMode ? 'light' : (t === 'dark' ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', eff);
+    const btn = document.getElementById('btnTheme');
+    if(btn) btn.textContent = eff === 'dark' ? '\u2600 Light' : '\u263E Dark';
+  }
+  applyTheme(window.__PM_STORE__.getItem(KEY) || 'light');
+  window.toggleAtlasTheme = function(){
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    window.__PM_STORE__.setItem(KEY, next);
+    applyTheme(next);
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    if(isPdfMode) document.body.classList.add('pdf-mode');
+    applyTheme(window.__PM_STORE__.getItem(KEY) || 'light');
+  });
+})();
+</script>
+</head>
+<body>
+<header class="atlas-nav no-print">
+  <div class="atlas-nav-inner">
+    <div class="brand-grp">
+      <span class="brand-tag">PHARMA</span>
+      <span class="brand-name">CVS Pharmacology Atlas</span>
+    </div>
+    <nav class="jump-pills" aria-label="Lecture Jump Bar"><a class="jpill" href="#sheet-01">Cover</a><a class="jpill" href="#sheet-02">L1 · HTN 1</a><a class="jpill" href="#sheet-05">L2 · HTN 2</a><a class="jpill" href="#sheet-08">L3 · LIPIDS</a><a class="jpill" href="#sheet-11">L4 · IHD</a><a class="jpill" href="#sheet-14">L5 · HF</a><a class="jpill" href="#sheet-17">L6 · ARRHYTH</a><a class="jpill" href="#sheet-20">G · DOC/VAR</a></nav>
+    <div class="tool-grp">
+      <input id="sInput" class="search-box" type="search" placeholder="Search drugs, ADRs..." aria-label="Search pharmacology summary" />
+      <span id="sCount" class="mono" style="font-size:0.74rem;color:var(--ink-mut);">0/0</span>
+      <button id="sPrev" type="button" class="btn" aria-label="Previous match">&#9650;</button>
+      <button id="sNext" type="button" class="btn" aria-label="Next match">&#9660;</button>
+      <button id="sClr" type="button" class="btn" aria-label="Clear search">&#10005;</button>
+      <button id="btnBlur" type="button" class="btn">Blur: OFF</button>
+      <button id="btnBook" type="button" class="btn">Highlight [BOOK]</button>
+      <button id="btnHideBook" type="button" class="btn">Hide Tag</button>
+      <button id="btnTheme" type="button" class="btn" onclick="toggleAtlasTheme()">&#9790; Dark</button>
+      <button id="btnPrint" type="button" class="btn btn-prim" onclick="window.print()">Print PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+<section class="sheet sheet-cover" id="sheet-01">
+  <div class="cover-grid">
+    <div>
+      <div class="cov-eyebrow">CARDIOVASCULAR SYSTEM · COMPLETE PHARMACOLOGY ATLAS</div>
+      <h1 class="cov-h1">CVS Pharmacology Master Summary</h1>
+      <p class="cov-sub">100% unified <b>6-lecture</b> &amp; <b>textbook-verified</b> rapid review across HTN, Dyslipidemia, IHD, Heart Failure &amp; Arrhythmias — zero blank cells, 4 vector schematics, and all 12 reconciled variances.</p>
+      <div class="cov-stats">
+        <div class="cov-kpi"><div class="cov-kpi-val">6 Lectures + Book</div><div class="cov-kpi-lbl">100% Drug &amp; ADR Coverage</div></div>
+        <div class="cov-kpi"><div class="cov-kpi-val">24 A4 Sheets</div><div class="cov-kpi-lbl">Zero Split Table Rows</div></div>
+        <div class="cov-kpi"><div class="cov-kpi-val">4 Vector SVGs</div><div class="cov-kpi-lbl">RAAS · IHD · ADHF · AP</div></div>
+        <div class="cov-kpi"><div class="cov-kpi-val">12 Variances</div><div class="cov-kpi-lbl">Slide vs. Textbook Rules</div></div>
+      </div>
+      <div class="cov-legend">
+        <span class="cov-pill"><b>BOOK</b> = Textbook-only addition</span>
+        <span class="cov-pill"><b>↕ PM-01..12</b> = Slide vs. Book variance</span>
+        <span class="cov-pill">Click any box on right → Jump to page</span>
+      </div>
+      <div class="cov-foot">CVS MODULE · COMPLETE LECTURE + TEXTBOOK EDITION · 24 SHEETS</div>
+    </div>
+    <div><svg viewBox="0 0 700 470" class="atlas-svg cover-map" role="img" aria-label="Interactive Pharmacology Master Summary Mind-Map">
+  <defs>
+    <marker id="cv-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--amber-bright)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="470" rx="14" fill="var(--cov-panel)" stroke="var(--cov-border)" stroke-width="1.5"/>
+  <!-- Hub node -->
+  <rect x="16" y="182" width="136" height="106" rx="12" fill="var(--cov-hub)" stroke="var(--amber-bright)" stroke-width="2"/>
+  <rect x="16" y="182" width="136" height="28" rx="10" fill="var(--amber-bright)"/>
+  <text x="84" y="201" text-anchor="middle" font-size="11" font-weight="800" fill="#0B1922" letter-spacing="1.2">CVS MODULE</text>
+  <text x="84" y="233" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">
+    <tspan x="84" dy="0">PHARMACOLOGY</tspan>
+    <tspan x="84" dy="18">MASTER ATLAS</tspan>
+    <tspan x="84" dy="18" font-size="10.5" font-weight="600" fill="#CBD5E1">24 Sheets · 4 Diagrams</tspan>
+  </text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="var(--amber-bright)" stroke-width="1.8" opacity="0.85" marker-end="url(#cv-arr)">
+    <path d="M 152,235 C 182,235 186,34 214,34"/>
+    <path d="M 152,235 C 182,235 186,82 214,82"/>
+    <path d="M 152,235 C 182,235 186,130 214,130"/>
+    <path d="M 152,235 C 182,235 186,178 214,178"/>
+    <path d="M 152,235 C 182,235 186,226 214,226"/>
+    <path d="M 152,235 C 182,235 186,274 214,274"/>
+    <path d="M 152,235 C 182,235 186,322 214,322"/>
+    <path d="M 152,235 C 182,235 186,370 214,370"/>
+    <path d="M 152,235 C 182,235 186,418 214,418"/>
+  </g>
+
+  <!-- 9 Clickable Navigation Nodes -->
+  <a href="#sheet-02"><g class="cov-node">
+    <rect x="218" y="14" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#14B8A6" stroke-width="1.3"/>
+    <rect x="218" y="14" width="6" height="40" rx="3" fill="#14B8A6"/>
+    <text x="234" y="31" font-size="10" font-weight="800" fill="#5EEAD4">L1 · PAGES 2–4</text>
+    <text x="234" y="45" font-size="11" font-weight="700" fill="#FFFFFF">Hypertension I: Stages, BB, Diuretics (6 ADRs), ACEI, ARB, Aliskiren + RAAS SVG</text>
+  </g></a>
+
+  <a href="#sheet-05"><g class="cov-node">
+    <rect x="218" y="62" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#38BDF8" stroke-width="1.3"/>
+    <rect x="218" y="62" width="6" height="40" rx="3" fill="#38BDF8"/>
+    <text x="234" y="79" font-size="10" font-weight="800" fill="#7DD3FC">L2 · PAGES 5–7</text>
+    <text x="234" y="93" font-size="11" font-weight="700" fill="#FFFFFF">Hypertension II: CCBs, Vasodilators, Clonidine, Methyldopa, Reserpine, ERA</text>
+  </g></a>
+
+  <a href="#sheet-08"><g class="cov-node">
+    <rect x="218" y="110" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#34D399" stroke-width="1.3"/>
+    <rect x="218" y="110" width="6" height="40" rx="3" fill="#34D399"/>
+    <text x="234" y="127" font-size="10" font-weight="800" fill="#6EE7B7">L3 · PAGES 8–10</text>
+    <text x="234" y="141" font-size="11" font-weight="700" fill="#FFFFFF">Dyslipidemia: Fredrickson I–V, Statins, Ezetimibe, PCSK9i, Resins, Fibrates, Niacin</text>
+  </g></a>
+
+  <a href="#sheet-11"><g class="cov-node">
+    <rect x="218" y="158" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#FB7185" stroke-width="1.3"/>
+    <rect x="218" y="158" width="6" height="40" rx="3" fill="#FB7185"/>
+    <text x="234" y="175" font-size="10" font-weight="800" fill="#FDA4AF">L4 · PAGES 11–13</text>
+    <text x="234" y="189" font-size="11" font-weight="700" fill="#FFFFFF">IHD / Angina: Nitrates (5 Cautions + 10–12h), BB, CCB, 2nd-Line + Combo SVG</text>
+  </g></a>
+
+  <a href="#sheet-14"><g class="cov-node">
+    <rect x="218" y="206" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#818CF8" stroke-width="1.3"/>
+    <rect x="218" y="206" width="6" height="40" rx="3" fill="#818CF8"/>
+    <text x="234" y="223" font-size="10" font-weight="800" fill="#A5B4FC">L5 · PAGES 14–16</text>
+    <text x="234" y="237" font-size="11" font-weight="700" fill="#FFFFFF">Heart Failure: 4 Pillars, Loops, Digoxin + Digibind, Inotropes + ADHF 2×2 SVG</text>
+  </g></a>
+
+  <a href="#sheet-17"><g class="cov-node">
+    <rect x="218" y="254" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#C084FC" stroke-width="1.3"/>
+    <rect x="218" y="254" width="6" height="40" rx="3" fill="#C084FC"/>
+    <text x="234" y="271" font-size="10" font-weight="800" fill="#D8B4FE">L6 · PAGES 17–19</text>
+    <text x="234" y="285" font-size="11" font-weight="700" fill="#FFFFFF">Anti-Arrhythmics: Class IA–IV, Class 0, Adenosine, MgSO4, Atropine + AP SVG</text>
+  </g></a>
+
+  <a href="#sheet-20"><g class="cov-node">
+    <rect x="218" y="302" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#FBBF24" stroke-width="1.3"/>
+    <rect x="218" y="302" width="6" height="40" rx="3" fill="#FBBF24"/>
+    <text x="234" y="319" font-size="10" font-weight="800" fill="#FDE68A">G1–G3 · PAGES 20–22</text>
+    <text x="234" y="333" font-size="11" font-weight="700" fill="#FFFFFF">Mechanisms · Antidotes · Drugs of Choice · Repeated Drugs &amp; ADRs</text>
+  </g></a>
+
+  <a href="#sheet-23"><g class="cov-node">
+    <rect x="218" y="350" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#F59E0B" stroke-width="1.3"/>
+    <rect x="218" y="350" width="6" height="40" rx="3" fill="#F59E0B"/>
+    <text x="234" y="367" font-size="10" font-weight="800" fill="#FCD34D">G4 · PAGE 23</text>
+    <text x="234" y="381" font-size="11" font-weight="700" fill="#FFFFFF">All 12 Slide-vs-Textbook Variances (Cutoffs, Priorities &amp; Exam Guidance)</text>
+  </g></a>
+
+  <a href="#sheet-24"><g class="cov-node">
+    <rect x="218" y="398" width="466" height="40" rx="8" fill="var(--cov-node)" stroke="#2DD4BF" stroke-width="1.3"/>
+    <rect x="218" y="398" width="6" height="40" rx="3" fill="#2DD4BF"/>
+    <text x="234" y="415" font-size="10" font-weight="800" fill="#99F6E4">G5 · PAGE 24</text>
+    <text x="234" y="429" font-size="11" font-weight="700" fill="#FFFFFF">"See X → Pick Y" Instant Exam Trigger Buzzwords (16 High-Yield Clues)</text>
+  </g></a>
+</svg></div>
+  </div>
+</section>
+<section class="sheet" id="sheet-02" style="--accent-grp:#0A4D5C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 1 · PART 1 OF 3 · HYPERTENSION (RAAS, DIURETICS &amp; β-BLOCKERS)</div>
+            <h1 class="sh-h1">Hypertension Staging, Non-Drug Therapy, Diuretics &amp; β-Blockers</h1>
+          </div>
+          <div class="sh-pg">PAGE 2 OF 24</div>
+        </div><div class="sh-banner"><b>Definition &amp; Hemodynamics:</b> Persistent elevation ≥ <b>140/90 mmHg</b> (≥ 2 careful readings on ≥ 2 visits). <b>BP = COP × PVR</b> → lower via VD (↓ PVR), ↓ HR/contractility (↓ COP), or ↓ plasma volume. <b>Targets:</b> <span class="rk">&lt; 140/90 mmHg</span> (most) · <span class="rk">&lt; 130/80 mmHg</span> (DM or CKD). <b>2-Week Rule:</b> Start drugs if BP fails to normalize after <span class="rk">2 weeks</span> of non-pharmacological therapy. <b><span class="bk-tag">BOOK</span> Pathophysiology:</b> Neurogenic (chronic ↑ SNS) vs. Nephrogenic (chronic ↑ RAAS).</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:15%;"/><col style="width:22%;"/><col style="width:19%;"/><col style="width:23%;"/><col style="width:21%;"/></colgroup><thead><tr><th>Class / Agents</th><th>Mechanism of Action</th><th>Clinical Uses in HTN</th><th>Adverse Effects (Zero Gaps)</th><th>Contraindications &amp; Exam Pearls</th></tr></thead><tbody><tr><td><b>Staging &amp; 8 Lifestyle Steps</b><br/><span class='sub-note'>Non-pharmacological foundation</span></td><td><b>Stages (Slide):</b><br/>• Normal: &lt; 140 / &lt; 90<br/>• Stage 1 (mild): <span class="rk">140–159 / 90–99</span><br/>• Stage 2 (mod): <span class="rk">160–179 / 100–109</span><br/>• Stage 3 (severe): <span class="rk">≥ 180 / ≥ 110</span></td><td><b><span class="bk-tag">BOOK</span> 8 Lifestyle Steps (first step):</b><br/>1. Weight loss · 2. DASH diet (fruits, veg, whole grains, low-fat dairy) · 3. Reduce Na⁺ · 4. Adequate K⁺ · 5. Adequate Ca²⁺ &amp; Mg²⁺ · 6. Limit alcohol · 7. Stop smoking · 8. Aerobic exercise <span class="rk">≥ 30 min × 3 d/wk</span></td><td>No drug toxicity; requires lifelong adherence alongside antihypertensive medications.</td><td>Always continue lifestyle therapy with drug treatment. Screen secondary causes (renal, endocrine, NSAIDs, OCPs, steroids).</td></tr>
+<tr><td><b>Diuretics — Thiazides &amp; K⁺-Sparing</b><br/><span class='sub-note'>Hydrochlorothiazide (HCTZ) · <span class="bk-tag">BOOK</span> Spironolactone, Amiloride, Triamterene</span></td><td><b>Thiazides:</b> <span class="rk">Inhibit Na⁺/Cl⁻ cotransporter in DCT</span> → ↓ blood volume &amp; vascular endothelial Na⁺ → direct VD &amp; ↓ pressor response + VD prostaglandins.<br/><b>K⁺-sparing:</b> Collecting duct aldosterone block (spironolactone) → ↓ Na⁺ reabs., ↑ K⁺ retention.</td><td>Initial monotherapy in most mild uncomplicated HTN; <b>1st-line in elderly &amp; African Black patients</b> <span class="bk-tag">BOOK</span>; essential combination partner with ACEIs &amp; β-blockers (prevents vasodilator salt/water retention).<br/>K⁺-sparing: mild potency, always combined.</td><td><b><span class="bk-tag">BOOK</span> 6 Classic Thiazide ADRs:</b><br/>1. <span class="rk">Hypokalemia</span> (↑ CD K⁺ loss)<br/>2. <span class="rk">Metabolic alkalosis</span> (↑ CD H⁺ loss)<br/>3. <span class="rk">Hypercalcemia</span> (↓ Ca²⁺ excretion)<br/>4. <span class="rk">Hyperglycemia</span> (↓ insulin release)<br/>5. <span class="rk">Hyperuricemia</span> / gout<br/>6. <span class="rk">Hyperlipidemia</span></td><td><b>Thiazides NOT preferred</b> in <span class="rk">DM or hyperlipidemia</span> <span class="bk-tag">BOOK</span>.<br/><b>Spironolactone:</b> <span class="rk">hyperkalemia</span>, gynecomastia (endocrine ADRs).<br/>Notice: Thiazides cause <b>Hyper-Ca²⁺</b> vs. Loops <b>Hypo-Ca²⁺</b>.</td></tr>
+<tr><td><b>β-Blockers</b><br/><span class='sub-note'>Non-sel: <span class="rk">Propranolol</span><br/>β1-sel: <span class="rk">Atenolol, Metoprolol, Bisoprolol</span><br/>α+β: <span class="rk">Carvedilol, Labetalol</span><br/>Ultra-short IV: <span class="rk">Esmolol</span></span></td><td>Competitive β-blockade →<br/>1. <b>↓ COP</b> (−ve inotropic &amp; chronotropic at β1)<br/>2. <span class="rk">↓ renin release</span> (JG β1)<br/>3. α+β vasodilatory action (carvedilol / labetalol).</td><td>• HTN + <b>angina pectoris</b> (1st choice)<br/>• HTN + <b>thyrotoxicosis</b><br/>• ↑ SNS overactivity / young high-renin patients<br/>• Labetalol: chronic &amp; emergency HTN / pregnancy<br/>• Esmolol IV: surgical &amp; emergency HTN.</td><td>• <span class="rk">Tiredness &amp; fatigue</span> (<b>most common</b>)<br/>• β1: bradycardia, AV block, ↓ contractility / HF<br/>• β2: <b>bronchospasm</b>, aggravation of PVD / cold extremities<br/>• Metabolic: <b>potentiates hypoglycemia</b> &amp; masks tachycardia<br/>• CNS: vivid dreams, nightmares, depression; impotence.</td><td><b>Absolute CI:</b> <span class="rk">Bronchial asthma</span> (ALL β-blockers) &amp; <span class="rk">Variant angina</span> (unopposed α1 spasm).<br/><b>Never stop abruptly</b> → receptor upregulation ("supersensitivity") → rebound angina/arrhythmias.<br/>Do NOT combine with verapamil.</td></tr></tbody></table></div><div class="sh-callout trap"><div class="sh-ct">EXAM NUANCE · THIAZIDE METABOLIC PROFILE &amp; BETA-BLOCKER SAFETY</div><div><b>All 6 Thiazide ADRs end in "-emia/-osis" or Hyper-GLUC:</b> <b>Hypo</b>kalemia, Metabolic <b>Alkalosis</b>, <b>Hyper</b>calcemia, <b>Hyper</b>glycemia, <b>Hyper</b>uricemia, <b>Hyper</b>lipidemia. Because of hyperglycemia &amp; hyperlipidemia, avoid thiazides as 1st-line in DM/dyslipidemia; reserve for elderly, African Black patients, or diuretic add-on.</div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L1 · HTN 1 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab is-active" href="#sheet-02" style="background:#0A4D5C;color:#FFFFFF;">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-03" style="--accent-grp:#0A4D5C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 1 · PART 2 OF 3 · RAAS BLOCKERS (ACEIs, ARBs &amp; ALISKIREN)</div>
+            <h1 class="sh-h1">RAAS Inhibitors: ACE Inhibitors, Angiotensin II Receptor Blockers &amp; Direct Renin Inhibitors</h1>
+          </div>
+          <div class="sh-pg">PAGE 3 OF 24</div>
+        </div><div class="sh-banner">RAAS inhibition targets three sequential steps: <b>Renin activity</b> (Aliskiren) → <b>Ang I → Ang II conversion</b> (ACEIs) → <b>AT₁ receptor blockade</b> (ARBs), while <b>β-blockers, α-methyldopa &amp; clonidine</b> suppress renin release upstream.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:16%;"/><col style="width:23%;"/><col style="width:18%;"/><col style="width:21%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Class / Drugs</th><th>Mechanism of Action</th><th>Therapeutic Uses</th><th>Adverse Effects</th><th>Contraindications &amp; Slide-vs-Book Variances</th></tr></thead><tbody><tr><td><b>ACE Inhibitors (-pril)</b><br/><span class='sub-note'>SH-group: <span class="rk">Captopril</span><br/>Non-SH: <span class="rk">Enalapril</span> (prodrug), <span class="rk">Lisinopril</span> (active), Fosinopril, Benazepril, Ramipril</span></td><td>1. Block ACE → ↓ Ang-II formation → balanced arteriolar + venous VD → ↓ PVR.<br/>2. ↓ aldosterone → ↓ Na⁺/H₂O retention.<br/>3. <span class="rk">Prevent bradykinin breakdown</span> (potent NO/PG vasodilator).<br/>4. <b><span class="bk-tag">BOOK</span> Renal:</b> dilate <b>efferent arteriole</b> → ↓ intraglomerular pressure.</td><td>• <b>1st-line systemic HTN</b> (esp. young non-Black)<br/>• <b>CHF / HFrEF</b> (↑ COP by ↓ preload &amp; afterload; ↓ remodeling)<br/>• Post-MI (prevent LV remodeling)<br/>• <b>Diabetic nephropathy</b> &amp; microalbuminuria (↓ CKD progression).</td><td>• <span class="rk">Dry cough</span> (<b>most common</b>, bradykinin)<br/>• <span class="rk">Angioedema</span> (face, lips, tongue, throat)<br/>• <b>Teratogenesis</b> (fetal pulmonary hypoplasia &amp; renal failure)<br/>• <span class="rk">Hyperkalemia</span> (↓ aldosterone)<br/>• First-dose orthostatic hypotension; proteinuria aggravation in advanced CKD<br/>• SH-group (captopril): rash, <b>taste changes</b>, leukopenia/neutropenia.</td><td><b>CI:</b> Systolic BP &lt; 95 mmHg · bilateral renal artery stenosis · hyperkalemia · <b>pregnancy &amp; lactation</b> · severe renal failure.<br/><span class='var-tag'>↕ PM-02</span> <b>SCr Cutoff:</b> Slides say <b>&gt; 3.0 mg/dL</b> vs. Book says <b>&gt; 2.8 mg/dL</b> (↓ efferent VC → ↓ GFR).<br/>Start small dose at bedtime; monitor K⁺ &amp; SCr; avoid K⁺-sparing diuretics &amp; ARNI within 36 h.</td></tr>
+<tr><td><b>ARBs (-sartan)</b><br/><span class='sub-note'><span class="rk">Losartan · Valsartan</span><br/><span class="bk-tag">BOOK</span> Candesartan · Irbesartan · Olmesartan · Telmisartan</span></td><td>Selectively &amp; competitively block <b>AT₁ receptors</b> → inhibit Ang-II vasoconstriction, aldosterone release, and remodeling.<br/><b><span class="rk">Do NOT inhibit ACE</span></b> → <b>NO ↑ bradykinin</b>.</td><td>Same indications as ACEIs: systemic HTN, CHF / HFrEF (when ACEI not tolerated), diabetic nephropathy, post-MI.</td><td>Similar to ACEIs (<b>hyperkalemia, teratogenesis in pregnancy, hypotension, renal worsening in bilateral RAS</b>), BUT <span class="rk">dry cough &amp; angioedema are much less common</span>.</td><td>Same CIs as ACEIs (pregnancy, hyperkalemia, bilateral RAS).<br/><span class='var-tag'>↕ PM-03</span> <b>Efficacy vs. ACEI:</b> Lecture notes say ARBs provide <b>more complete Ang-II inhibition</b> (other enzymes can convert Ang I→II), whereas Book describes ARB actions simply as <b>like those of ACEIs</b>.</td></tr>
+<tr><td><b>Direct Renin Inhibitor</b><br/><span class='sub-note'><span class="rk">Aliskiren</span></span></td><td>Directly inhibits <b>plasma renin activity</b> → blocks conversion of angiotensinogen to Ang I (rate-limiting step of RAAS).</td><td>Hyper-reninemic hypertension (monotherapy or non-RAAS combination).</td><td><span class="rk">Diarrhea</span> (high doses), cough/angioedema (rare), hyperkalemia, hypotension, fetal toxicity.</td><td><b>CI:</b> <b>Pregnancy</b> (teratogenic) and <b><span class="bk-tag">BOOK</span> DM + ACEI/ARB combination</b> (double RAAS blockade risk).<br/><span class='var-tag'>↕ PM-03</span> Slides: <b>comparable efficacy</b> to ACEIs/ARBs vs. Book: <b>less effective</b> than ACEIs/ARBs.</td></tr></tbody></table></div><div class="sh-callout pearl"><div class="sh-ct">WHY DO ACE INHIBITORS STOP WORKING IN BILATERAL RENAL ARTERY STENOSIS (HIGH SCR)?</div><div>In low renal perfusion (bilateral RAS / severe CKD), GFR depends on <b>Ang-II-mediated efferent arteriolar vasoconstriction</b> to maintain glomerular filtration pressure. Blocking Ang II with ACEIs or ARBs dilates the efferent arteriole, collapses filtration pressure, and precipitates acute renal failure → switch to a <b>CCB</b> when SCr crosses <b>2.8–3.0 mg/dL</b>.</div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L1 · HTN 1 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab is-active" href="#sheet-02" style="background:#0A4D5C;color:#FFFFFF;">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-04" style="--accent-grp:#0A4D5C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 1 · PART 3 OF 3 · RAAS DIAGRAM &amp; FIRST-CHOICE SELECTION MATRIX</div>
+            <h1 class="sh-h1">RAAS / Nephron Target Map &amp; Patient-Specific Antihypertensive Selection</h1>
+          </div>
+          <div class="sh-pg">PAGE 4 OF 24</div>
+        </div><div class="sh-banner"><b>First-Choice Antihypertensives:</b> <b>ACEIs / ARBs</b> · <b>β-Blockers</b> · <b>Calcium Channel Blockers (CCBs)</b> · <b>Thiazide Diuretics</b>. Select by age, ancestry, kidney function, and comorbidities.</div><div class="svg-holder"><svg viewBox="0 0 920 265" class="atlas-svg" role="img" aria-label="RAAS Cascade and Antihypertensive Action Sites">
+  <defs>
+    <marker id="raas-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--svg-ink)"/>
+    </marker>
+    <marker id="raas-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--svg-sig)"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="916" height="261" rx="10" fill="var(--svg-bg)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="16" y="23" font-size="12" font-weight="800" fill="var(--svg-teal)">VECTOR SCHEMATIC 1 · RAAS CASCADE, BRADYKININ PATHWAY &amp; ANTIHYPERTENSIVE BLOCKADE SITES</text>
+
+  <!-- Main horizontal cascade -->
+  <rect x="18" y="54" width="132" height="46" rx="8" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.3"/>
+  <text x="84" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="84" dy="0">Angiotensinogen</tspan>
+    <tspan x="84" dy="15" font-size="9.5" fill="var(--svg-mut)">(Liver · α2-globulin)</tspan>
+  </text>
+
+  <line x1="150" y1="77" x2="218" y2="77" stroke="var(--svg-ink)" stroke-width="1.8" marker-end="url(#raas-ink)"/>
+  <text x="184" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-teal)">RENIN</text>
+
+  <rect x="222" y="54" width="128" height="46" rx="8" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.3"/>
+  <text x="286" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="286" dy="0">Angiotensin I</tspan>
+    <tspan x="286" dy="15" font-size="9.5" fill="var(--svg-mut)">(Decapeptide · Inactive)</tspan>
+  </text>
+
+  <line x1="350" y1="77" x2="424" y2="77" stroke="var(--svg-ink)" stroke-width="1.8" marker-end="url(#raas-ink)"/>
+  <text x="387" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-teal)">ACE</text>
+
+  <rect x="428" y="52" width="160" height="50" rx="8" fill="var(--svg-sig-bg)" stroke="var(--svg-sig)" stroke-width="1.6"/>
+  <text x="508" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-sig)">
+    <tspan x="508" dy="0">Angiotensin II</tspan>
+    <tspan x="508" dy="15" font-size="9.2" font-weight="700" fill="var(--svg-ink)">VC · Aldosterone · Remodel</tspan>
+  </text>
+
+  <!-- Split to AT1 and Efferent Arteriole / Aldosterone -->
+  <path d="M 588,68 L 642,48" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#raas-ink)"/>
+  <rect x="646" y="30" width="256" height="44" rx="8" fill="var(--svg-surf)" stroke="var(--svg-sig)" stroke-width="1.2"/>
+  <text x="774" y="49" text-anchor="middle" font-size="10.3" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="774" dy="0">AT1 Receptors → VC + LV Remodeling</tspan>
+    <tspan x="774" dy="14" font-size="9.4" fill="var(--svg-sig)">Efferent Arteriole VC (maintains GFR in RAS!)</tspan>
+  </text>
+
+  <path d="M 588,86 L 642,106" stroke="var(--svg-ink)" stroke-width="1.7" marker-end="url(#raas-ink)"/>
+  <rect x="646" y="84" width="256" height="44" rx="8" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="774" y="103" text-anchor="middle" font-size="10.3" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="774" dy="0">Adrenal Zona Glomerulosa → Aldosterone</tspan>
+    <tspan x="774" dy="14" font-size="9.4" fill="var(--svg-mut)">Collecting Duct: ↑ Na⁺/H₂O · ↑ K⁺/H⁺ Excret.</tspan>
+  </text>
+
+  <!-- Bradykinin branch under ACE -->
+  <rect x="322" y="150" width="272" height="44" rx="8" fill="var(--svg-em-bg)" stroke="var(--svg-em)" stroke-width="1.3"/>
+  <text x="458" y="168" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-em)">
+    <tspan x="458" dy="0">Bradykinin (Potent VD) ─(ACE)→ Inactive</tspan>
+    <tspan x="458" dy="14" font-size="9.1" fill="var(--svg-ink)">Blocked by ACEIs (+ARNI) → Cough / Angioedema</tspan>
+  </text>
+  <line x1="387" y1="84" x2="387" y2="147" stroke="var(--svg-em)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#raas-red)"/>
+
+  <!-- 5 Drug Blockade Callout Boxes -->
+  <rect x="18" y="132" width="142" height="58" rx="7" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="1.4"/>
+  <text x="89" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="89" dy="0">1. ↓ RENIN RELEASE</tspan>
+    <tspan x="89" dy="14" font-size="9.5" font-weight="700" fill="var(--svg-ink)">β-Blockers (β1 JG cells)</tspan>
+    <tspan x="89" dy="13" font-size="9.5" font-weight="700" fill="var(--svg-ink)">α-Methyldopa · Clonidine</tspan>
+  </text>
+
+  <rect x="168" y="132" width="144" height="58" rx="7" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="1.4"/>
+  <text x="240" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="240" dy="0">2. DIRECT RENIN INHIB.</tspan>
+    <tspan x="240" dy="14" font-size="9.5" font-weight="700" fill="var(--svg-ink)">Aliskiren (PRA block)</tspan>
+    <tspan x="240" dy="13" font-size="9" fill="var(--svg-sig)">CI: Pregnancy · DM+ACEI/ARB</tspan>
+  </text>
+
+  <rect x="18" y="202" width="290" height="48" rx="7" fill="var(--svg-amb-bg)" stroke="var(--svg-amb)" stroke-width="1.4"/>
+  <text x="163" y="220" text-anchor="middle" font-size="9.7" font-weight="800" fill="var(--svg-amb)">
+    <tspan x="163" dy="0">3. ACEIs (-pril): Captopril · Enalapril · Lisinopril</tspan>
+    <tspan x="163" dy="15" font-size="9.1" font-weight="600" fill="var(--svg-ink)">↓ Ang-II + ↑ Bradykinin · CI SCr &gt;3.0 (slide) / &gt;2.8 (book)</tspan>
+  </text>
+
+  <rect x="316" y="202" width="282" height="48" rx="7" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="1.4"/>
+  <text x="457" y="220" text-anchor="middle" font-size="9.7" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="457" dy="0">4. ARBs (-sartan): Losartan · Valsartan · Candesartan</tspan>
+    <tspan x="457" dy="15" font-size="9.1" font-weight="600" fill="var(--svg-ink)">Block AT1 directly · NO ↑ bradykinin (less cough)</tspan>
+  </text>
+
+  <rect x="606" y="138" width="296" height="112" rx="7" fill="var(--svg-surf)" stroke="var(--svg-teal)" stroke-width="1.4"/>
+  <text x="754" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="754" dy="0">5. DISTAL NEPHRON &amp; MRA TARGETS</tspan>
+    <tspan x="754" dy="16" font-size="9.1" font-weight="600" fill="var(--svg-ink)">• Loops (Furosemide): TAL Na⁺-K⁺-2Cl⁻ (Hypo-Ca²⁺)</tspan>
+    <tspan x="754" dy="15" font-size="9.1" font-weight="600" fill="var(--svg-ink)">• Thiazides (HCTZ): DCT Na⁺/Cl⁻ (Hyper-Ca²⁺ · 6 ADRs)</tspan>
+    <tspan x="754" dy="15" font-size="9.1" font-weight="600" fill="var(--svg-ink)">• MRAs (Spironolactone / Eplerenone): Collecting duct</tspan>
+    <tspan x="754" dy="15" font-size="9.1" font-weight="600" fill="var(--svg-ink)">• K⁺-Sparing: Amiloride · Triamterene (↑ K⁺)</tspan>
+  </text>
+</svg></div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:26%;"/><col style="width:24%;"/><col style="width:26%;"/><col style="width:24%;"/></colgroup><thead><tr><th>Patient Profile / Comorbidity</th><th>Preferred 1st-Choice Drug(s)</th><th>Mechanism Advantage</th><th>Avoid / Contraindication</th></tr></thead><tbody><tr><td>Uncomplicated HTN (&lt; 55 yr / young non-Black)</td><td><span class="rk">ACEI</span> (or ARB / β-blocker)</td><td>Higher baseline renin activity; blocks RAAS &amp; remodeling</td><td>Pregnancy (switching to labetalol/methyldopa)</td></tr>
+<tr><td>Uncomplicated HTN (&gt; 55 yr / Elderly or African Black)</td><td><span class="rk">CCB (DHP)</span> or <span class="rk">Thiazide diuretic</span></td><td>Low-renin volume/salt-sensitive phenotype</td><td>Thiazide in DM or dyslipidemia</td></tr>
+<tr><td>HTN + Diabetes Mellitus / Microalbuminuria</td><td><span class="rk">ACEI</span> (e.g., lisinopril/captopril) or <span class="rk">ARB</span> ± CCB</td><td>Efferent dilation ↓ intraglomerular pressure; ↓ albuminuria; CCB metabolically neutral</td><td>Thiazides (hyperglycemia) · Non-sel β-blockers (mask hypoglycemia)</td></tr>
+<tr><td>HTN + Chronic Kidney Disease (CKD)</td><td>SCr &lt; 2.8–3.0: <span class="rk">ACEI</span> · SCr &gt; 3.0: <span class="rk">CCB</span> / Clonidine</td><td>ACEI slow CKD early; CCB &amp; clonidine preserve RBF/GFR late</td><td>ACEI/ARB when SCr &gt; 2.8–3.0 mg/dL or K⁺ high</td></tr>
+<tr><td>HTN + Bronchial Asthma / PVD</td><td><span class="rk">CCB</span> (or ACEI/ARB)</td><td>Smooth muscle relaxation without β2 bronchospasm</td><td><b>ALL β-blockers</b> (absolute CI in asthma)</td></tr>
+<tr><td>HTN + Heart Failure (HFrEF) or Post-MI</td><td><span class="rk">ACEI / ARNI + β-blocker + MRA + SGLT2i</span></td><td>↓ preload/afterload + anti-remodeling + ↓ mortality</td><td>Verapamil / diltiazem (strong −ve inotropy)</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L1 · HTN 1 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab is-active" href="#sheet-02" style="background:#0A4D5C;color:#FFFFFF;">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-05" style="--accent-grp:#1E4D8C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 2 · PART 1 OF 3 · CALCIUM CHANNEL BLOCKERS &amp; VASODILATOR REFLEXES</div>
+            <h1 class="sh-h1">Calcium Channel Blockers (CCBs) &amp; Vasodilator Classification / Counter-Regulation</h1>
+          </div>
+          <div class="sh-pg">PAGE 5 OF 24</div>
+        </div><div class="sh-banner"><b>CCB Rule:</b> Block voltage-gated <b>L-type Ca²⁺ channels</b> → relax smooth muscle (vascular, bronchial, GIT, uterine). <b>VASO-selective DHPs</b> (nifedipine, amlodipine) dilate vessels strongly; <b>CARDIO-selective non-DHPs</b> (verapamil, diltiazem) depress SA/AV nodes &amp; contractility. <b>Vasodilator Counter-Regulation:</b> ↓ BP triggers <b>reflex sympathetic ↑ COP</b> (blocked by β-blockers) + <b>↑ renin → Na⁺/H₂O retention</b> (blocked by diuretics).</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:17%;"/><col style="width:22%;"/><col style="width:18%;"/><col style="width:21%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Agent / Group</th><th>Pharmacodynamic Profile / Site</th><th>Clinical Uses</th><th>Adverse Effects</th><th>Interactions &amp; Cautions</th></tr></thead><tbody><tr><td><b>Non-DHP CCBs</b><br/><span class='sub-note'>Cardio-selective:<br/><span class="rk">Verapamil</span> &gt; <span class="rk">Diltiazem</span></span></td><td>Block cardiac + vascular L-type Ca²⁺:<br/>• −ve inotropy: Verap <b>+++</b> / Dilt <b>++</b><br/>• AV conduction: Verap <span class="rk">↓↓↓</span> / Dilt <span class="rk">↓↓</span><br/>• HR: ↓ to ↓↓ · Coronary/Perif VD: ++ · BP: ↓</td><td>• <b>SVT &amp; AF/flutter</b> rate control (verapamil slows AV node)<br/>• Stable angina (if β-blocker CI) &amp; variant angina<br/>• Arterial hypertension.</td><td>• <span class="rk">Bradycardia &amp; AV heart block</span><br/>• <b>Worsening of CHF</b> (−ve inotropy)<br/>• <span class="rk">Constipation</span> (very common with verapamil — ↓ GIT motility)<br/>• Peripheral edema (milder than DHPs).</td><td><b>CI:</b> HF, bradycardia, AV block.<br/><b>NEVER combine with β-blockers or digitalis</b> (additive bradycardia/AV block).<br/><span class="bk-tag">BOOK</span> <b>P-gp inhibitors</b> &amp; <b>CYP3A4</b> substrates (↑ digoxin levels).</td></tr>
+<tr><td><b>DHP CCBs</b><br/><span class='sub-note'>Vasculo-selective:<br/><span class="rk">Nifedipine · Amlodipine</span><br/><span class="bk-tag">BOOK</span> Felodipine · Nicardipine</span></td><td>Selective vascular smooth muscle Ca²⁺ block:<br/>• −ve inotropy: <b>None (—)</b><br/>• AV conduction: <b>None (—)</b><br/>• HR: <span class="rk">↑ reflex</span> (short-acting nifedipine!)<br/>• Coronary/Perif VD: <b>+++</b> · BP: <span class="rk">↓↓↓</span></td><td>• <b>1st-line HTN</b> (all ages; elderly &amp; Black patients)<br/>• Peripheral vascular disease (Raynaud's, intermittent claudication)<br/>• Variant angina &amp; stable angina (with β-blocker).</td><td>• Hypotension &amp; <b>reflex tachycardia</b> (esp. <span class="bk-tag">BOOK</span> short-acting nifedipine → use long-acting amlodipine/SR)<br/>• <span class="rk">Ankle edema</span> (Na⁺/water retention + precapillary VD)<br/>• Headache, flushing<br/>• <span class="rk">Gingival hyperplasia</span>.</td><td><b>CI:</b> Hypotension, unstable angina (unopposed reflex tachycardia), SVT.<br/><b>DOC to combine with β-blockers</b> (offsets reflex HR ↑ without bradycardia risk!).<br/><span class="bk-tag">BOOK</span> Metabolized by <b>CYP3A4</b> (grapefruit/azoles/macrolides ↑ levels).</td></tr>
+<tr><td><b>Vasodilator Grouping</b><br/><span class='sub-note'>Arterio / Veno / Mixed</span></td><td>• <b>Arterio-dilators (↓ Afterload):</b> <span class="rk">Nifedipine, Hydralazine, Minoxidil, Diazoxide</span><br/>• <b>Veno-dilators (↓ Preload):</b> <span class="rk">Nitrates</span><br/>• <b>Mixed (↓ Preload + Afterload):</b> <span class="rk">Na nitroprusside, Prazosin, ACEIs</span></td><td>Mixed vasodilators increase COP in <b>CHF</b> by lowering both preload &amp; afterload simultaneously; arteriodilators lower systemic BP.</td><td>Isolated vasodilatation causes reflex tachycardia, palpitations, ↑ myocardial O₂ demand, headache, and Na⁺/water retention (tolerance/edema).</td><td>Standard triple therapy prevents reflex adaptation: <b>Vasodilator + β-blocker</b> (blocks ↑ HR/COP) <b>+ Diuretic</b> (blocks salt &amp; water retention).</td></tr></tbody></table></div><div class="sh-callout trap"><div class="sh-ct">EXAM COMPARISON · VERAPAMIL VS. DILTIAZEM VS. NIFEDIPINE/AMLODIPINE</div><div><b>Verapamil</b> depresses contractility &amp; AV conduction <b>most strongly (+++/↓↓↓)</b> and is famously <b>constipating</b>. <b>Amlodipine/Nifedipine</b> dilate arteries <b>most strongly (+++/↓↓↓ BP)</b> with <b>zero direct cardiac depression</b> — producing ankle edema &amp; gingival hyperplasia instead.</div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L2 · HTN 2 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab is-active" href="#sheet-05" style="background:#1E4D8C;color:#FFFFFF;">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-06" style="--accent-grp:#1E4D8C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 2 · PART 2 OF 3 · DIRECT VASODILATORS &amp; PARENTERAL EMERGENCY DRUGS</div>
+            <h1 class="sh-h1">Direct Arteriolar/Mixed Vasodilators, K⁺ Openers, Dopamine D₁ &amp; PDE-5 Inhibitors</h1>
+          </div>
+          <div class="sh-pg">PAGE 6 OF 24</div>
+        </div><div class="sh-banner">All second-choice direct vasodilators are powerful <b>emergency</b> or <b>refractory HTN</b> tools; memorization focuses on each drug's signature <b>mechanism</b> (NO donor vs. K⁺ opener vs. D₁ vs. PDE-5) and its pathognomonic <b>adverse toxicity &amp; antidote</b>.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:15%;"/><col style="width:22%;"/><col style="width:18%;"/><col style="width:23%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Drug</th><th>Exact Mechanism of Action</th><th>Clinical Indications</th><th>Adverse Effects &amp; Specific Toxicities</th><th>Preparation, Antidote &amp; Contraindications</th></tr></thead><tbody><tr><td><b>Hydralazine</b><br/><span class='sub-note'>Direct arteriodilator</span></td><td>Directly dilates arterioles (little effect on veins) via <span class="rk">nitric oxide (NO) release</span> → ↓ PVR.</td><td>• <b>Severe / refractory chronic HTN</b><br/>• <b>Pregnancy HTN / preeclampsia</b><br/>• With isosorbide dinitrate in <b>HFrEF</b>.</td><td>• <span class="bk-tag">BOOK</span> <span class="rk">SLE-like (lupus) syndrome</span> (dose-related after months; esp. in <b>slow acetylators</b>)<br/>• Headache, flushing, tachycardia, angina exacerbation, fluid retention.</td><td>Usually combined with <b>diuretics + β-blockers</b> (to blunt reflex ↑ COP &amp; salt retention).</td></tr>
+<tr><td><b>Sodium Nitroprusside</b><br/><span class='sub-note'>Balanced arterio-veno-dilator</span></td><td>Reacts with oxyhemoglobin in RBCs to liberate <span class="rk">NO → ↑ cGMP</span> (+ methemoglobin + cyanide) → rapid dilatation of both arterioles &amp; veins.</td><td>• <b>Hypertensive emergency</b> (slow IV infusion)<br/>• <b>Acute decompensated heart failure</b> (warm &amp; wet).</td><td>• <span class="bk-tag">BOOK</span> <span class="rk">Cyanide &amp; thiocyanate toxicity</span> (prolonged infusion / renal failure)<br/>• <span class="bk-tag">BOOK</span> <b>Methemoglobinemia</b><br/>• Severe hypotension if infused too fast.</td><td><b><span class="bk-tag">BOOK</span> Light-sensitive:</b> make fresh &amp; <span class="rk">wrap IV bag/line in opaque foil</span>.<br/><b>Cyanide Antidotes:</b> <span class="rk">Sodium thiosulfate</span> or <span class="rk">Hydroxocobalamin (Vit B12)</span>.</td></tr>
+<tr><td><b>Minoxidil</b><br/><span class='sub-note'>Pro-drug (minoxidil sulfate)</span></td><td><b><span class="rk">Opens K⁺ channels</span></b> → vascular smooth muscle hyperpolarization → potent direct arteriodilation.</td><td>• Severe refractory chronic HTN (declining)<br/>• <b>Topical:</b> androgenetic alopecia / hair loss (stimulates hair growth).</td><td>• <span class="rk">Hypertrichosis (hirsutism)</span> (unwanted hair)<br/>• Severe fluid retention &amp; reflex tachycardia.</td><td>Must co-administer <b>β-blocker + loop diuretic</b> when given orally for hypertension.</td></tr>
+<tr><td><b>Diazoxide</b><br/><span class='sub-note'><span class="bk-tag">BOOK</span> Non-diuretic thiazide analog</span></td><td>Structurally related to thiazides (NO diuretic effect); <b><span class="rk">opens K⁺ channels</span></b> → VSM hyperpolarization → arteriodilation.</td><td>• Second-choice vasodilator for hypertensive emergencies (IV bolus, declining)<br/>• Hyperinsulinemic hypoglycemia (inhibits insulin release).</td><td>• <span class="bk-tag">BOOK</span> <span class="rk">Hyperglycemia</span> (inhibits pancreatic β-cell insulin secretion)<br/>• Salt/water retention, hypotension, reflex tachycardia.</td><td>Avoid in diabetes; offset fluid retention &amp; tachycardia with diuretic + β-blocker.</td></tr>
+<tr><td><b>Fenoldopam</b><br/><span class='sub-note'>Dopamine D₁ agonist</span></td><td>Stimulates peripheral <span class="rk">D₁ receptors</span> in systemic, coronary, mesenteric &amp; renal beds → dilates <b>both afferent &amp; efferent renal arterioles</b> (↑ RBF).</td><td>• <b>Hypertensive emergency</b> in hospitalized patients (esp. with renal impairment; preserves/↑ RBF).</td><td>• Headache, flushing, reflex tachycardia, <span class="bk-tag">BOOK</span> <span class="rk">↑ intraocular pressure (IOP)</span>.</td><td>Given by slow IV infusion.<br/><b><span class="bk-tag">BOOK</span> CI:</b> <span class="rk">Glaucoma</span> (raises IOP).</td></tr>
+<tr><td><b>Sildenafil</b><br/><span class='sub-note'>PDE-5 inhibitor</span></td><td>Inhibits <b>phosphodiesterase-5</b> → prevents breakdown of cGMP → sustained NO-mediated VD.</td><td>• Erectile dysfunction<br/>• <b>Pulmonary arterial hypertension</b>.</td><td>• <span class="rk">Blue discoloration of vision</span> (PDE-6 inhibition)<br/>• Headache, facial flushing, nasal congestion.</td><td><b>ABSOLUTE CI with Nitrates / Nitroprusside / Nicorandil:</b> synergistic cGMP spike → fatal hypotension.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L2 · HTN 2 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab is-active" href="#sheet-05" style="background:#1E4D8C;color:#FFFFFF;">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-07" style="--accent-grp:#1E4D8C;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 2 · PART 3 OF 3 · CENTRALLY ACTING, α₁-BLOCKERS, ENDOTHELIN &amp; EMERGENCIES</div>
+            <h1 class="sh-h1">Sympatholytics (Clonidine, α-Methyldopa, Reserpine), α₁-Blockers, ERAs &amp; Hypertensive Emergency</h1>
+          </div>
+          <div class="sh-pg">PAGE 7 OF 24</div>
+        </div><div class="sh-banner"><b>Hypertensive Emergency (<span class="bk-tag">BOOK</span> <span class="rk">BP &gt; 180/120 mmHg + end-organ damage</span>):</b> Hospitalize &amp; reduce BP gradually over <b>hours, not minutes</b> (avoid cerebral/renal ischemia) via slow IV <b>Na nitroprusside, labetalol, or fenoldopam</b> (+ IV <b>furosemide</b> if pulmonary edema / volume overload).</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:17%;"/><col style="width:22%;"/><col style="width:17%;"/><col style="width:22%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Drug / Class</th><th>Mechanism of Action</th><th>Uses</th><th>Adverse Effects</th><th>Cautions &amp; Variance Notes</th></tr></thead><tbody><tr><td><b>Clonidine</b><br/><span class='sub-note'>Central α₂ agonist</span></td><td>Activates <b>central α₂ receptors</b> (RVLM depressor site) → ↓ SNS outflow → ↓ PVR; ↓ renin release. <b>Does NOT reduce RBF or GFR</b>.</td><td>• HTN complicated by <b>renal disease</b><br/>• <span class="bk-tag">BOOK</span> Reduces anxiety/symptoms in opiate/alcohol withdrawal &amp; surgery.</td><td>• <span class="bk-tag">BOOK</span> <span class="rk">Sedation &amp; dry mouth</span> (central)<br/>• <span class="rk">Severe rebound HTN</span> on abrupt withdrawal<br/>• Salt &amp; water retention (pair with diuretic).</td><td><b>Taper gradually</b> when discontinuing (rebound sympathetic crisis treated with α+β blocker / labetalol).</td></tr>
+<tr><td><b>α-Methyldopa</b><br/><span class='sub-note'>Prodrug → α-methyl-NA</span></td><td><span class="bk-tag">BOOK</span> Converted in nerve terminals as a 'false substrate' to <span class="rk">α-methyl-norepinephrine</span> (central α₂ agonist) → ↓ SNS outflow &amp; ↓ renin release.</td><td>• <b>Hypertension in pregnancy</b> (chronic gestational HTN).</td><td>• <span class="bk-tag">BOOK</span> <b>Sedation, nightmares, depression</b> (most common)<br/>• <span class="rk">Positive Coombs test &amp; autoimmune hemolytic anemia</span><br/>• Hyperprolactinemia/EPS; rare autoimmune hepatitis.</td><td><span class='var-tag'>↕ PM-01</span> Slides: "Adrenergic neuron blocker"; Book: "Central α₂ stimulant".<br/><span class='var-tag'>↕ PM-04</span> <b>Pregnancy:</b> Slides rank methyldopa #1; Book gives <b>Labetalol best safety record</b> (nifedipine 2nd, methyldopa 3rd).</td></tr>
+<tr><td><b><span class="bk-tag">BOOK</span> Reserpine</b><br/><span class='sub-note'>Adrenergic neuron blocker</span></td><td>Blocks <b>VMAT</b> vesicular uptake/storage of <span class="rk">NE, dopamine &amp; serotonin (5-HT)</span> → depletes adrenergic &amp; central amine stores → ↓ PVR.</td><td>• Historical 2nd-choice chronic HTN drug (rarely used today; high-yield exam mechanism).</td><td>• <span class="rk">Sedation, severe mental depression (suicidal)</span><br/>• <b>Parkinsonian (EPS) manifestations</b><br/>• Nasal congestion, ↑ GI motility/ulcer.</td><td>Contraindicated in active depression or peptic ulcer; key Book topic missing from bare slides.</td></tr>
+<tr><td><b>Prazosin &amp; Doxazosin</b><br/><span class='sub-note'>Selective α₁-blockers</span></td><td>Selectively block vascular &amp; prostatic/bladder-neck <span class="rk">α₁-adrenoceptors</span> → mixed arterio + veno-dilation (↓ PVR).</td><td>• HTN + <b>Benign Prostatic Hyperplasia (BPH)</b> (DOC)<br/>• Essential HTN · Raynaud's syndrome.</td><td>• <span class="rk">First-dose orthostatic hypotension / syncope</span><br/>• Fluid retention (pair with diuretic).</td><td><b>Give 1st small dose at bedtime</b> to prevent first-dose syncope.</td></tr>
+<tr><td><b>Labetalol</b><br/><span class='sub-note'>Combined α₁ + β blocker</span></td><td>Competitive antagonist at <b>α₁, β₁ &amp; β₂</b> receptors → ↓ PVR + ↓ HR without severe reflex tachycardia.</td><td>• <b>Chronic HTN &amp; Preeclampsia in pregnancy</b><br/>• <b>Hypertensive emergency</b> (slow IV).</td><td>• Orthostatic hypotension, dizziness, bradycardia, bronchospasm risk (β₂).</td><td><b>Book #1 pregnancy safety</b> (PM-04); safe IV titration in preeclampsia &amp; emergency HTN.</td></tr>
+<tr><td><b><span class="bk-tag">BOOK</span> Bosentan &amp; Ambrisentan</b><br/><span class='sub-note'>Endothelin-1 antagonists</span></td><td>Block vasoconstrictive/proliferative endothelin-1: <b>Bosentan</b> blocks <span class="rk">ETA + ETB</span>; <b>Ambrisentan</b> is selective for <span class="rk">ETA</span>.</td><td>• Approved for <b>primary pulmonary hypertension (PAH)</b>.</td><td>• Hepatotoxicity (monitor LFTs), peripheral edema, headache, <b>severe teratogenicity</b> (CI pregnancy).</td><td>Grouped in Book under antihypertensive second-choice vasodilators.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L2 · HTN 2 · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab is-active" href="#sheet-05" style="background:#1E4D8C;color:#FFFFFF;">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-08" style="--accent-grp:#0B6B4F;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 3 · PART 1 OF 3 · DYSLIPIDEMIA PROFILES, FREDRICKSON TYPES &amp; SECONDARY CAUSES</div>
+            <h1 class="sh-h1">Lipid Profile Cutoffs, Primary (Fredrickson I–V) vs. Secondary Hyperlipidemia &amp; Drug Split</h1>
+          </div>
+          <div class="sh-pg">PAGE 8 OF 24</div>
+        </div><div class="sh-banner"><b>Normal Adult Fasting Lipid Profile:</b> Total Cholesterol <span class="rk">&lt; 200 mg/dL</span> · Triglycerides <span class="rk">&lt; 150 mg/dL</span> · HDL <span class="rk">≥ 40 mg/dL</span> · LDL <span class="rk">&lt; 100 mg/dL</span>. Elevated LDL (genetics, high-fat diet) &amp; low HDL (obesity) drive atherosclerosis/ASCVD; severely elevated TG drives <b>acute pancreatitis</b>.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:15%;"/><col style="width:25%;"/><col style="width:19%;"/><col style="width:17%;"/><col style="width:24%;"/></colgroup><thead><tr><th>Fredrickson Class</th><th>Synonym (Primary Genetic Disorder)</th><th>Elevated Lipoprotein(s)</th><th>Mainly Elevated Lipid</th><th>Primary Pharmacotherapy Direction</th></tr></thead><tbody><tr><td><b>Type I</b></td><td>Familial <span class="rk">chylomicronemia</span></td><td>↑ Chylomicrons</td><td>Triglycerides (+++)</td><td>Dietary fat restriction (LPL deficiency does not respond well to fibrates)</td></tr>
+<tr><td><b>Type IIa</b></td><td>Familial <span class="rk">hypercholesterolemia</span></td><td>↑ <b>LDL</b></td><td>Cholesterol</td><td><span class="rk">Statins</span> (1st), Ezetimibe, PCSK9i (Alirocumab/Enlicitide), Resins</td></tr>
+<tr><td><b>Type IIb</b></td><td>Familial <span class="rk">combined hyperlipidemia</span></td><td>↑ <b>LDL + VLDL</b></td><td>Cholesterol + TG</td><td>Statin ± Fibrate (prefer fenofibrate) or Niacin</td></tr>
+<tr><td><b>Type III (rare)</b></td><td>Familial <span class="rk">dysbetalipoproteinemia</span></td><td>↑ <b>IDL</b></td><td>TG + Cholesterol</td><td>Fibrates, Niacin, or Statins</td></tr>
+<tr><td><b>Type IV</b></td><td>Familial <span class="rk">hypertriglyceridemia</span></td><td>↑ <b>VLDL</b></td><td>Triglycerides</td><td><span class="rk">Fibrates (fenofibrate / gemfibrozil)</span>, Niacin, Omega-3</td></tr>
+<tr><td><b>Type V</b></td><td>Familial <span class="rk">mixed hyperlipidemia</span></td><td>↑ VLDL + Chylomicrons</td><td>Triglycerides (+++)</td><td>Very-low-fat diet + Fibrates / Niacin / High-dose Omega-3</td></tr></tbody></table></div><div class="subtable-wrap"><div class="subtable-title">Secondary (Acquired) Hyperlipidemia Causes &amp; Two-Arm Drug Classification</div><div class="tbl-wrap"><table class="atlas-tbl"><thead><tr><th>Secondary Causes of Hypercholesterolemia (↑ LDL)</th><th>Secondary Causes of Hypertriglyceridemia (↑ TG)</th><th>Drugs Lowering LDL-C Mainly</th><th>Drugs Lowering Triglycerides Mainly</th></tr></thead><tbody><tr><td>• <span class="rk">Hypothyroidism</span><br/>• <span class="rk">Nephrotic syndrome / Glomerular disease</span><br/>• Obstructive liver disease (cholestasis)<br/>• Drugs: corticosteroids, thiazides, progestins</td><td>• <span class="rk">Diabetes mellitus</span> (poorly controlled)<br/>• <span class="rk">Alcohol excess</span><br/>• Obesity &amp; <span class="rk">chronic renal failure</span><br/>• Gout · high refined carbohydrate intake</td><td>• <span class="rk">Statins</span> (HMG-CoA reductase inhibitors)<br/>• <span class="rk">Ezetimibe</span> (cholesterol absorption inhibitor)<br/>• <span class="rk">PCSK9i</span>: Alirocumab (SC) &amp; Enlicitide (oral)<br/>• <span class="rk">Resins</span>: Cholestyramine, Colestipol</td><td>• <span class="rk">Fibrates</span>: Fenofibrate, Gemfibrozil (PPAR-α / LPL ↑)<br/>• <span class="rk">Niacin / Vit B3</span> (↓ adipose lipolysis &amp; hepatic VLDL)<br/>• Prescription Omega-3 (Icosapent ethyl)</td></tr></tbody></table></div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L3 · LIPIDS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab is-active" href="#sheet-08" style="background:#0B6B4F;color:#FFFFFF;">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-09" style="--accent-grp:#0B6B4F;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 3 · PART 2 OF 3 · LDL-C-LOWERING AGENTS (STATINS, EZETIMIBE, PCSK9i, RESINS)</div>
+            <h1 class="sh-h1">LDL-Lowering Pharmacotherapy: Statins, Intensity Chart, Ezetimibe, PCSK9 Inhibitors &amp; Resins</h1>
+          </div>
+          <div class="sh-pg">PAGE 9 OF 24</div>
+        </div><div class="sh-banner"><b>Statins are the foundation</b> of ASCVD risk reduction and LDL-C lowering. Take <b>short-acting statins in the evening</b> (hepatic cholesterol synthesis peaks at night); <b>long-acting statins</b> work anytime. <b>Resins are NOT absorbed</b> → safe in pregnancy but bind ADEK vitamins &amp; warfarin/digitalis.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:17%;"/><col style="width:22%;"/><col style="width:18%;"/><col style="width:22%;"/><col style="width:21%;"/></colgroup><thead><tr><th>Drug / Class</th><th>Mechanism of Action</th><th>Uses / Place in Therapy</th><th>Adverse Effects</th><th>Interactions, Dosing &amp; Cautions</th></tr></thead><tbody><tr><td><b>Statins (-statin)</b><br/><span class='sub-note'>Short (evening): <span class="rk">Simvastatin, Pravastatin, Fluvastatin, Lovastatin</span><br/>Long (anytime): <span class="rk">Atorvastatin, Rosuvastatin, Pitavastatin</span></span></td><td>Competitive inhibition of <span class="rk">HMG-CoA reductase</span> (rate-limiting step) → ↓ hepatic cholesterol synthesis → <b>↑ hepatic LDL receptors</b> → ↑ LDL clearance.<br/>Pleiotropic: plaque stabilization, ↑ endothelial NO, ↓ CRP.</td><td><b>1st-line LDL-C lowering</b> &amp; ASCVD primary/secondary prevention (graded by intensity below); also in IHD post-MI.</td><td><b>'HMG' Toxicity Triad:</b><br/>• <b>H:</b> ↑ Transaminases; stop if <span class="bk-tag">BOOK</span> <span class="rk">&gt; 3× ULN</span><br/>• <b>M:</b> Myalgia → <span class="rk">myopathy / rhabdomyolysis</span> (↑ CPK)<br/>• <b>G:</b> Mild GI upset (nausea/dyspepsia — most common).</td><td><b>CI:</b> <span class="rk">Pregnancy &amp; lactation</span> (teratogenic) &amp; active liver disease.<br/><span class="bk-tag">BOOK</span> <b>CYP3A4</b> interactions (macrolides, azoles, cyclosporine, grapefruit) ↑ myopathy risk (except pravastatin/rosuvastatin/pitavastatin).<br/>Gemfibrozil + statin ↑↑ myopathy.</td></tr>
+<tr><td><b>Ezetimibe</b><br/><span class='sub-note'>Cholesterol absorption blocker</span></td><td>Selectively inhibits intestinal absorption of <span class="rk">dietary + biliary cholesterol &amp; phytosterols</span> at brush border.</td><td>2nd-line add-on to statin if LDL remains high, or monotherapy when statins are not tolerated (effective even on cholesterol-free diet).</td><td>Mild GI upset; <span class="rk">reversible hepatic dysfunction</span> / ↑ liver enzymes (especially when combined with a statin).</td><td>No bile-acid binding interference with warfarin, digitalis, or fat-soluble vitamins (unlike resins).</td></tr>
+<tr><td><b>PCSK9 Inhibitors</b><br/><span class='sub-note'>SC mAb: <span class="rk">Alirocumab</span><br/>Oral tablet (L3 update): <span class="rk">Enlicitide</span></span></td><td>Inhibit <b>PCSK9</b> → prevent lysosomal degradation of hepatic LDL receptors → <span class="rk">↑ LDL receptor recycling</span> on hepatocytes → ↓↓ plasma LDL-C.</td><td>Potent 2nd/3rd-line add-on to statin ± ezetimibe in familial hypercholesterolemia or very high ASCVD risk (not routine 1st-line).</td><td>• <b>Alirocumab:</b> <span class="rk">Injection-site reactions</span> (most common) · high cost.<br/>• Enlicitide: mild GI effects.</td><td>Alirocumab: <b>SC every 2 weeks or monthly</b>.<br/><span class='var-tag'>↕ PM-05</span> Slides cover Alirocumab + FDA July 2026 <b>Enlicitide</b>; Book only prints blank PCSK9 heading.</td></tr>
+<tr><td><b>Bile Acid Resins</b><br/><span class='sub-note'><span class="rk">Cholestyramine</span><br/><span class="bk-tag">BOOK</span> Colestipol · Colesevelam</span></td><td>Positively charged resins bind negatively charged bile acids in gut lumen → prevent enterohepatic recirculation → liver converts cholesterol into new bile acids → ↑ hepatic LDL uptake (↓ LDL <span class="bk-tag">BOOK</span> 10–20%).</td><td>• Add-on/alternative for Type IIa<br/>• <span class="rk">Useful in pregnancy</span> (not systemically absorbed!)<br/>• Pruritus in obstructive jaundice.</td><td>• GI upset (<b>constipation</b>, nausea, <b>steatorrhea</b>)<br/>• <span class="rk">↓ absorption of fat-soluble vitamins (A, D, E, K)</span><br/>• <b>May ↑ triglycerides (TG)</b>.</td><td>Give other drugs (<b>warfarin, digitalis, thyroid hormone, thiazides</b>) <span class="rk">1 h before OR 4–6 h after</span> cholestyramine.<br/><b>Avoid</b> in hypertriglyceridemia.</td></tr></tbody></table></div><div class="subtable-wrap"><div class="subtable-title">Statin Intensity Classification (Target % LDL-C Reduction)</div><div class="tbl-wrap"><table class="atlas-tbl"><thead><tr><th>Intensity Tier</th><th>Expected LDL-C Lowering</th><th>Exact Slide Regimens (Drugs &amp; Daily Doses)</th></tr></thead><tbody><tr><td><b>High Intensity</b></td><td><span class="rk">≥ 50%</span></td><td>Atorvastatin <b>40–80 mg</b> · Rosuvastatin <b>20–40 mg</b></td></tr>
+<tr><td><b>Moderate Intensity</b></td><td><span class="rk">30–49%</span></td><td>Atorvastatin <b>10–20 mg</b> · Rosuvastatin <b>5–10 mg</b> · Simvastatin <b>20–40 mg</b></td></tr>
+<tr><td><b>Low Intensity</b></td><td><span class="rk">&lt; 30%</span></td><td>Pravastatin <b>10–20 mg</b> · Simvastatin <b>10 mg</b></td></tr></tbody></table></div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L3 · LIPIDS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab is-active" href="#sheet-08" style="background:#0B6B4F;color:#FFFFFF;">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-10" style="--accent-grp:#0B6B4F;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 3 · PART 3 OF 3 · TRIGLYCERIDE-LOWERING DRUGS &amp; TG STRATEGY LADDER</div>
+            <h1 class="sh-h1">Triglyceride-Lowering Drugs (Fibrates, Niacin, Omega-3) &amp; Pancreatitis Prevention Ladder</h1>
+          </div>
+          <div class="sh-pg">PAGE 10 OF 24</div>
+        </div><div class="sh-banner"><b>Dual Goal of TG Control:</b> Moderately elevated TG contributes to <b>ASCVD risk</b>; severely elevated TG (<span class="rk">≥ 500 mg/dL</span>) risks <b>acute pancreatitis</b>. <b>Never miss the Niacin pearl:</b> inhibits adipose hormone-sensitive lipase → ↓ FFA flux → <b>↓ hepatic VLDL synthesis → secondary ↓ LDL + ↑↑↑ HDL</b>.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:16%;"/><col style="width:24%;"/><col style="width:16%;"/><col style="width:22%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Drug / Class</th><th>Mechanism of Action</th><th>Uses / Role</th><th>Adverse Effects</th><th>Interactions, Precautions &amp; Variances</th></tr></thead><tbody><tr><td><b>Fibrates</b><br/><span class='sub-note'><span class="rk">Fenofibrate · Gemfibrozil</span></span></td><td>Activate nuclear receptor <b>PPAR-α</b> in liver → ↑ synthesis of <span class="rk">lipoprotein lipase (LPL)</span> → ↑ peripheral catabolism of VLDL &amp; chylomicrons (↓↓ TG); moderate ↑ HDL.</td><td>• <b>1st-line for severe hypertriglyceridemia</b> (Types IIb, III, IV, V)<br/>• Fenofibrate considered when <b>TG ≥ 500 mg/dL</b>.</td><td>• GI upset (nausea/vomiting — most common)<br/>• <span class="rk">Cholesterol gallstones</span> (lithogenic bile)<br/>• Myopathy / ↑ liver enzymes<br/>• <span class="bk-tag">BOOK</span> Skin rash.</td><td><b>Gemfibrozil + Statin ↑↑ myopathy risk</b> (inhibits statin glucuronidation; fenofibrate preferred if combining).<br/>↑ Warfarin anticoagulant effect.<br/><span class='var-tag'>↕ PM-06</span> Slides stress gallstones &amp; myopathy; Book adds skin rash (omits gallstones).</td></tr>
+<tr><td><b>Niacin (Nicotinic Acid)</b><br/><span class='sub-note'>Vitamin B3 (dose-dependent)</span></td><td>Inhibits <span class="rk">hormone-sensitive lipase</span> in adipose tissue → ↓ lipolysis &amp; ↓ free fatty acids (FFA) to liver → <span class="rk">↓ hepatic VLDL synthesis → ↓ TG &amp; ↓ LDL</span> (since LDL derives from VLDL) + <b>strongest HDL raiser (↑↑↑)</b>.</td><td>• Hypertriglyceridemia &amp; low HDL<br/>• Combined hyperlipidemia (can be paired with resins/statins).</td><td>• <b>Prostaglandin/histamine cutaneous <span class="rk">flushing &amp; burning</span></b><br/>• <span class="rk">Hyperuricemia / Gout</span><br/>• <span class="rk">Hyperglycemia</span> (insulin resistance)<br/>• ↑ LFTs / hepatotoxicity · GI upset.</td><td>Give <span class="rk">aspirin 30 minutes before niacin</span> (blocks PGD₂ synthesis) to prevent flushing!<br/><b>CI:</b> <b>Gout, peptic ulcer</b>, severe liver disease, poorly controlled DM.</td></tr>
+<tr><td><b>Prescription Omega-3</b><br/><span class='sub-note'><span class="rk">Icosapent ethyl</span> (EPA)</span></td><td>Reduces hepatic VLDL/TG synthesis &amp; enhances TG clearance via multiple pathways.</td><td>• Severe hypertriglyceridemia (≥ 500 mg/dL)<br/>• ASCVD residual risk add-on to statin.</td><td>• Mild GI upset / fishy taste<br/>• Mild bleeding risk &amp; small ↑ atrial fibrillation incidence.</td><td>Preferred non-interacting adjunct in TG ≥ 500 or ≥ 1000 mg/dL.</td></tr></tbody></table></div><div class="subtable-wrap"><div class="subtable-title">Evidence-Based Triglyceride Escalation Strategy</div><div class="tbl-wrap"><table class="atlas-tbl"><thead><tr><th>Triglyceride Tier</th><th>Primary Clinical Risk</th><th>Stepwise Management Protocol (L3 Slides)</th></tr></thead><tbody><tr><td><b><span class="rk">150–499 mg/dL</span></b></td><td>↑ ASCVD risk</td><td><b>Lifestyle first</b> (weight loss, exercise, limit sugar/refined carbs &amp; alcohol) → treat secondary causes (DM, hypothyroidism, drugs) → <b>statin</b> if ASCVD risk indicated.</td></tr>
+<tr><td><b><span class="rk">≥ 500 mg/dL</span></b></td><td><span class="rk">Acute pancreatitis</span></td><td>Strict low-fat diet + consider <b>fenofibrate</b> or <b>prescription omega-3 (icosapent ethyl)</b> + statin if indicated.</td></tr>
+<tr><td><b><span class="rk">≥ 1000 mg/dL</span></b></td><td>Severe pancreatitis crisis</td><td><b>Very-low-fat diet (<span class="rk">≤ 10–15%</span> calories from fat)</b> + aggressively control DM/secondary triggers + high-dose omega-3 + consider fenofibrate + statin if indicated.</td></tr></tbody></table></div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L3 · LIPIDS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab is-active" href="#sheet-08" style="background:#0B6B4F;color:#FFFFFF;">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-11" style="--accent-grp:#9F1239;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 4 · PART 1 OF 3 · ISCHEMIC HEART DISEASE &amp; ORGANIC NITRATES</div>
+            <h1 class="sh-h1">IHD Pathophysiology, Angina Types &amp; Organic Nitrates (Tolerance &amp; 5 Precautions)</h1>
+          </div>
+          <div class="sh-pg">PAGE 11 OF 24</div>
+        </div><div class="sh-banner"><b>IHD = Imbalance between myocardial O₂ supply &amp; demand.</b> Lower <b>O₂ demand</b> (↓ HR, preload, afterload, contractility) via myocardial depressants (<b>β-blockers, non-DHP CCBs</b>); raise <b>O₂ delivery</b> (↑ coronary flow, ↑ diastolic filling time) via vasodilators (<b>nitrates, CCBs</b>). <b>Types:</b> Stable (exertional, relieved by rest) · Variant/Prinzmetal (resting α₁ coronary spasm) · Unstable ACS (incomplete occlusion) · MI (complete thrombosis).</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:22%;"/><col style="width:78%;"/></colgroup><thead><tr><th>Aspect</th><th>Glyceryl Trinitrate (GTN) &amp; Organic Nitrates — Complete Profile</th></tr></thead><tbody><tr><td><b>Agents &amp; Pharmacokinetics</b></td><td>• <b><span class="rk">Glyceryl trinitrate (Nitroglycerin / GTN)</span>:</b> High hepatic first-pass metabolism → give <b>sublingual tablet/spray (preferred for acute attack)</b>, transdermal patch (prophylaxis), or IV infusion (hospital/ACS).<br/>• <b><span class="rk">Isosorbide dinitrate (ISDN)</span>:</b> Intermediate-acting; SL or oral (acute attack + prophylaxis; also combined with hydralazine in HFrEF).<br/>• <b><span class="rk">Isosorbide mononitrate (ISMN)</span>:</b> Active metabolite, <b>NO first-pass metabolism</b>, long-acting oral → <b>daily prophylaxis between attacks</b> (not acute relief).</td></tr>
+<tr><td><b>Mechanism of Action (NO → cGMP)</b></td><td>Enzymatic bioactivation (via <span class="rk">mitochondrial ALDH2</span>) releases free radical <b>nitric oxide (NO) = EDRF</b> → stimulates soluble guanylyl cyclase (sGC) → ↑ <b>cGMP</b> → dephosphorylates myosin light chains → vascular smooth muscle relaxation.<br/>• Predominant <b><span class="rk">venodilation &gt; arteriodilation</span></b> → ↑ peripheral venous pooling → ↓↓ venous return (preload) &amp; slight ↓ afterload → ↓↓ ventricular wall tension &amp; O₂ demand.<br/>• Epicardial coronary artery VD (redistribution of flow toward subendocardium &amp; relieves vasospasm) → ↑ O₂ supply.</td></tr>
+<tr><td><b>Adverse Effects &amp; Tolerance</b></td><td>• <b><span class="rk">Throbbing headache</span></b> (very common — meningeal/cerebral artery VD; <b>relative CI in ↑ intracranial pressure / cerebral hemorrhage</b>)<br/>• <b>Flushing of face</b> · <b>Orthostatic (postural) hypotension / syncope</b> · <b>Reflex tachycardia</b> (worsens O₂ demand unless blunted by β-blocker)<br/>• <span class="bk-tag">BOOK</span> <b>Methemoglobinemia</b> (large/prolonged high doses; treat with methylene blue) · <b>Tolerance</b>: continuous dosing inactivates <span class="rk">ALDH2</span> / depletes <span class="rk">SH groups</span> + triggers reflex SNS stimulation.</td></tr>
+<tr><td><b><span class="bk-tag">BOOK</span> 5 Mandatory Patient Precautions</b></td><td>1. <b>Daily nitrate-free interval:</b> Leave patch/dose off for <span class="rk">10–12 hours/day</span> (usually overnight when angina risk is lower; <span class='var-tag'>↕ PM-07</span> Slides give exact 10–12 h vs Book general interval) to restore ALDH2/SH sensitivity.<br/>2. <b>Never combine with PDE-5 inhibitors (<span class="rk">sildenafil / tadalafil / vardenafil</span>):</b> Dual ↑ cGMP causes synergistic profound, potentially fatal hypotension (24–48 h washout).<br/>3. <b>3-Tablets / 15-Min ACS Rule:</b> <span class='var-tag'>↕ PM-12</span> Call emergency medical help immediately if pain fails to improve after <span class="rk">3 SL GTN tablets over 15 min</span> (suspect MI / ACS!).<br/>4. <span class="bk-tag">BOOK</span> <b>Smallest effective dose + expel tablet:</b> Use lowest effective dose; <b>expel/spit out remaining SL tablet once pain stops</b> to prevent excessive hypotension &amp; headache.<br/>5. <span class="bk-tag">BOOK</span> <b>Check expiry &amp; storage:</b> Keep in dark tightly capped amber container (volatile/light-sensitive); active SL tablets give a characteristic <b>burning/tingling sensation under tongue</b>.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L4 · IHD · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab is-active" href="#sheet-11" style="background:#9F1239;color:#FFFFFF;">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-12" style="--accent-grp:#9F1239;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 4 · PART 2 OF 3 · β-BLOCKERS, CCBs &amp; SECOND-LINE ANTI-ANGINALS</div>
+            <h1 class="sh-h1">Myocardial Depressants (β-Blockers &amp; CCBs) and Second-Line Agents (Nicorandil, Ranolazine, Ivabradine)</h1>
+          </div>
+          <div class="sh-pg">PAGE 12 OF 24</div>
+        </div><div class="sh-banner"><b>Classic Angina First Choices:</b> <b>Stable Angina prophylaxis</b> = <span class="rk">β-blockers</span> (#1). <b>Variant (Prinzmetal) Angina</b> = <span class="rk">CCBs</span> (#1; β-blockers are ABSOLUTELY CI!). <b>Acute Attack</b> = <span class="rk">SL GTN</span>. Use second-line agents as add-ons when standard drugs fail or are contraindicated.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:17%;"/><col style="width:23%;"/><col style="width:17%;"/><col style="width:20%;"/><col style="width:23%;"/></colgroup><thead><tr><th>Drug / Class</th><th>Mechanism of Action</th><th>Clinical Use in IHD</th><th>Adverse Effects</th><th>Cautions, Contraindications &amp; Variances</th></tr></thead><tbody><tr><td><b>β-Blockers</b><br/><span class='sub-note'>Non-sel: Propranolol<br/>β1-sel: Atenolol<br/>α+β: Carvedilol</span></td><td>Block β1 receptors → ↓ HR, ↓ contractility, ↓ BP → ↓↓ myocardial O₂ demand; ↑ diastolic perfusion time. Carvedilol adds α1 VD.</td><td>• <b>1st-choice chronic stable angina</b> (between attacks; ↓ mortality post-MI).</td><td>Fatigue (most common), bradycardia, AV block, ↓ contractility/HF, bronchospasm, PVD, masks hypoglycemia, CNS dreams.</td><td><b>ABSOLUTE CI in <span class="rk">Variant / Prinzmetal Angina</span>:</b> blocking β2 coronary VD leaves α1 vasoconstriction unopposed → ↑ coronary spasm!<br/>Also CI in asthma &amp; non-DHP CCBs; never stop abruptly.</td></tr>
+<tr><td><b>Calcium Channel Blockers</b><br/><span class='sub-note'>Cardio: Verapamil, Diltiazem<br/>Vasculo: Nifedipine, Amlodipine</span></td><td>Block L-type Ca²⁺ channels:<br/>• <b>Non-DHPs:</b> ↓ HR, ↓ contractility (↓↓ O₂ demand) + arterial VD.<br/>• <b>DHPs:</b> Strong coronary + peripheral VD (↑ O₂ supply).</td><td>• <b>1st-choice in Variant (Prinzmetal) Angina</b> (relieves spasm)<br/>• Alternative to β-blockers in stable angina.</td><td>Verapamil/Dilt: bradycardia, AV block, worsening CHF, constipation.<br/>DHP: ankle edema, reflex tachycardia (short-acting nifedipine), gingival hyperplasia.</td><td><b>Vasculo-selective CCBs</b> combine safely with β-blockers; <b>Cardio-selective CCBs</b> do NOT (risk severe bradycardia / heart block).</td></tr>
+<tr><td><b>Nicorandil</b><br/><span class='sub-note'>Dual K⁺ opener + NO donor</span></td><td>Dual action: <span class="rk">opens K⁺-ATP channels</span> (arterial VD + hyperpolarization) + <span class="rk">NO donor</span> (venous + coronary VD) → ↓ preload + ↓ afterload.</td><td>Additional therapy in chronic stable angina when standard drugs fail or are CI.</td><td>Headache, flushing, dizziness, <span class="rk">mouth / mucosal ulcers</span>.</td><td><span class='var-tag'>↕ PM-08</span> Slides box <b>mouth ulcers</b> under ADRs; Book omits oral ulcers.<br/>Do NOT combine with PDE-5 inhibitors.</td></tr>
+<tr><td><b>Ranolazine</b><br/><span class='sub-note'>Late INa inhibitor</span></td><td>Inhibits <b>late phase Na⁺ current (INa,late)</b> → ↓ intracellular Na⁺ → ↓ Ca²⁺ overload via NCX (↓ diastolic wall tension); <span class="bk-tag">BOOK</span> shifts metabolism to glucose (~20% ↓ O₂ use). <b>No Δ in HR or BP!</b></td><td>Add-on for chronic stable angina unresponsive to 1st-line drugs (useful when HR/BP already low).</td><td>Headache, dizziness, nausea, <span class="rk">constipation</span>, <span class="rk">QT interval prolongation</span>.</td><td><b>Caution: QT prolongation</b> (avoid with other QT drugs/TdP history); CYP3A4 metabolized.<br/><span class='var-tag'>↕ PM-08</span> Slides focus late INa; Book leads with metabolic shift.</td></tr>
+<tr><td><b>Ivabradine</b><br/><span class='sub-note'>If funny current blocker</span></td><td>Selectively blocks SA-node <span class="rk">If funny current</span> → ↓ HR (↓ O₂ demand + ↑ diastolic coronary perfusion) <b>without affecting contractility or BP</b>.</td><td>Stable angina add-on in <b>sinus rhythm</b> (when β-blockers CI or HR stays high).</td><td>Dizziness, <span class="rk">visual disturbances (phosphenes)</span> (often transient), <b>bradycardia</b>, mild PR prolongation.</td><td>Requires sinus rhythm.<br/><span class='var-tag'>↕ PM-08</span> Book explicitly warns: resting HR must NOT fall below <span class="rk">50 bpm</span>.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L4 · IHD · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab is-active" href="#sheet-11" style="background:#9F1239;color:#FFFFFF;">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-13" style="--accent-grp:#9F1239;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 4 · PART 3 OF 3 · COMBINATION LOGIC SVG &amp; DISEASE-MODIFYING IHD DRUGS</div>
+            <h1 class="sh-h1">Anti-Anginal Combination Matrix (✓ vs. ✗) &amp; Event-Preventing Therapy in IHD</h1>
+          </div>
+          <div class="sh-pg">PAGE 13 OF 24</div>
+        </div><div class="sh-banner"><b>Critical Rule (Never Invert!):</b> Pair a <b>Vascular-acting drug (DHP CCB or Nitrate)</b> with a <b>Cardiac-acting drug (β-blocker or Non-DHP CCB)</b>. Pairing two same-site agents causes severe bradycardia/HF (BB + verapamil/diltiazem) or profound hypotension/tachycardia (nifedipine + nitrates).</div><div class="svg-holder"><svg viewBox="0 0 920 265" class="atlas-svg" role="img" aria-label="Rational vs Contraindicated Anti-Anginal Drug Combinations">
+  <rect x="2" y="2" width="916" height="261" rx="10" fill="var(--svg-bg)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="16" y="23" font-size="12" font-weight="800" fill="var(--svg-teal)">VECTOR SCHEMATIC 2 · RATIONAL (✓) VS. CONTRAINDICATED (✗) ANTI-ANGINAL COMBINATIONS</text>
+
+  <!-- Left panel: CONTRAINDICATED X Combos -->
+  <rect x="16" y="38" width="438" height="212" rx="9" fill="var(--svg-sig-bg)" stroke="var(--svg-sig)" stroke-width="1.8"/>
+  <text x="235" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-sig)">✗ AVOIDED / CONTRAINDICATED PAIRINGS (SAME SITE)</text>
+
+  <!-- Bad pair 1 -->
+  <rect x="28" y="72" width="414" height="78" rx="8" fill="var(--svg-surf)" stroke="var(--svg-sig)" stroke-width="1.5"/>
+  <circle cx="53" cy="111" r="14" fill="var(--svg-sig)"/>
+  <text x="53" y="116" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">✕</text>
+  <text x="76" y="92" font-size="10.8" font-weight="800" fill="var(--svg-sig)">β-Blockers + Cardio-Selective CCBs (Verapamil / Diltiazem)</text>
+  <text x="76" y="110" font-size="9.5" fill="var(--svg-ink)">
+    <tspan x="76" dy="0">Both depress SAN, AVN &amp; contractility (−ve ino / chrono / dromo).</tspan>
+    <tspan x="76" dy="15" font-weight="700" fill="var(--svg-sig)">Risk: Severe bradycardia, complete AV block &amp; decompensated HF!</tspan>
+  </text>
+
+  <!-- Bad pair 2 -->
+  <rect x="28" y="160" width="414" height="78" rx="8" fill="var(--svg-surf)" stroke="var(--svg-sig)" stroke-width="1.5"/>
+  <circle cx="53" cy="199" r="14" fill="var(--svg-sig)"/>
+  <text x="53" y="204" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">✕</text>
+  <text x="76" y="180" font-size="10.8" font-weight="800" fill="var(--svg-sig)">Vasculo-Selective CCBs (Nifedipine / Amlodipine) + Nitrates</text>
+  <text x="76" y="198" font-size="9.5" fill="var(--svg-ink)">
+    <tspan x="76" dy="0">Both act as peripheral vasodilators without depressing the heart.</tspan>
+    <tspan x="76" dy="15" font-weight="700" fill="var(--svg-sig)">Risk: Additive severe hypotension + reflex tachycardia (worsens ischemia!).</tspan>
+  </text>
+
+  <!-- Right panel: RATIONAL Check Combos -->
+  <rect x="466" y="38" width="438" height="212" rx="9" fill="var(--svg-em-bg)" stroke="var(--svg-em)" stroke-width="1.8"/>
+  <text x="685" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-em)">✓ RATIONAL / SYNERGISTIC PAIRINGS (CROSS-SITE LOGIC)</text>
+
+  <!-- Rule Diagram -->
+  <rect x="478" y="72" width="178" height="58" rx="7" fill="var(--svg-surf)" stroke="var(--svg-em)" stroke-width="1.4"/>
+  <text x="567" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="567" dy="0">VASCULAR ACTING</tspan>
+    <tspan x="567" dy="15" font-size="9.4" font-weight="600" fill="var(--svg-ink)">• Nitrates (Veno &gt; Arterio)</tspan>
+    <tspan x="567" dy="14" font-size="9.4" font-weight="600" fill="var(--svg-ink)">• DHP CCBs (Nifedipine/Amlo)</tspan>
+  </text>
+
+  <circle cx="685" cy="101" r="13" fill="var(--svg-em)"/>
+  <text x="685" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">+</text>
+
+  <rect x="714" y="72" width="178" height="58" rx="7" fill="var(--svg-surf)" stroke="var(--svg-em)" stroke-width="1.4"/>
+  <text x="803" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="803" dy="0">CARDIAC ACTING</tspan>
+    <tspan x="803" dy="15" font-size="9.4" font-weight="600" fill="var(--svg-ink)">• β-Blockers (1st Stable)</tspan>
+    <tspan x="803" dy="14" font-size="9.4" font-weight="600" fill="var(--svg-ink)">• Non-DHP CCBs (Verap/Dilt)</tspan>
+  </text>
+
+  <!-- Mutual Offsetting Callout -->
+  <rect x="478" y="140" width="414" height="98" rx="8" fill="var(--svg-surf)" stroke="var(--svg-em)" stroke-width="1.3"/>
+  <text x="490" y="159" font-size="10.4" font-weight="800" fill="var(--svg-em)">Why Nitrates + β-Blockers (or DHP CCB + β-Blocker) Are Ideal Synergy:</text>
+  <text x="490" y="177" font-size="9.5" fill="var(--svg-ink)">
+    <tspan x="490" dy="0">1. β-blocker blocks nitrate/DHP-induced reflex tachycardia &amp; ↑ contractility.</tspan>
+    <tspan x="490" dy="15">2. Nitrate prevents β-blocker-induced ↑ LVEDV (preload) &amp; ↑ ejection time.</tspan>
+    <tspan x="490" dy="15">3. Valid Triple Combo (if needed): Nitrates + DHP CCB + β-Blocker.</tspan>
+    <tspan x="490" dy="15" font-weight="700" fill="var(--svg-sig)">4. NEVER mix: Nitrates + Sildenafil (PDE-5i) OR β-Blocker in Variant Angina.</tspan>
+  </text>
+</svg></div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:22%;"/><col style="width:22%;"/><col style="width:34%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Disease-Modifying IHD Class</th><th>Core Agents</th><th>Protective Mechanism &amp; Survival Role</th><th>Key Exam Note</th></tr></thead><tbody><tr><td><b>Antiplatelet Therapy</b></td><td><span class="rk">Low-dose aspirin</span> (75–100 mg) · <span class="rk">Clopidogrel</span></td><td>Inhibit platelet COX-1 (TXA₂) or P2Y12 ADP receptor → prevent coronary thrombosis, unstable angina progression &amp; recurrent MI.</td><td>Clopidogrel replaces/pairs with aspirin in ACS (DAPT) or aspirin allergy.</td></tr>
+<tr><td><b>Lipid-Lowering (Statins)</b></td><td>High-intensity Atorvastatin / Rosuvastatin</td><td>Inhibit hepatic HMG-CoA reductase → ↓↓ LDL-C + pleiotropic plaque stabilization → ↓ plaque rupture.</td><td>Essential in all stable CAD &amp; ACS regardless of baseline LDL.</td></tr>
+<tr><td><b>ACE Inhibitors</b></td><td>Ramipril · Enalapril · Lisinopril</td><td>↓ preload &amp; afterload, ↓ LV hypertrophy/mass, and inhibit maladaptive post-MI remodeling.</td><td>Maximal mortality benefit when EF is reduced or in DM/HTN/CKD.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L4 · IHD · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab is-active" href="#sheet-11" style="background:#9F1239;color:#FFFFFF;">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-14" style="--accent-grp:#3730A3;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 5 · PART 1 OF 3 · HEART FAILURE (THE 4 FOUNDATIONAL PILLARS OF HFrEF)</div>
+            <h1 class="sh-h1">HFrEF Foundational Therapy: Start All 4 Survival Pillars Concurrently</h1>
+          </div>
+          <div class="sh-pg">PAGE 14 OF 24</div>
+        </div><div class="sh-banner"><b>Guideline-Directed Medical Therapy (GDMT) Strategy:</b> Introduce all <b>4 foundational mortality-reducing pillars</b> (<span class="rk">1. ARNI/ACEI/ARB · 2. β-Blocker · 3. MRA · 4. SGLT2i</span>) concurrently as foundation rather than sequentially over months. Remember: <b>ARNI replaces ACEI with a mandatory 36-hour washout!</b></div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:17%;"/><col style="width:18%;"/><col style="width:23%;"/><col style="width:20%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Pillar · Drug Class</th><th>Agents (Exact Names)</th><th>Mechanism of Action (Mortality Benefit)</th><th>Adverse Effects</th><th>Cautions, Washout &amp; Variances</th></tr></thead><tbody><tr><td><b>Pillar 1A · ARNI</b><br/><span class='sub-note'>Preferred RAAS/NP pillar</span></td><td><span class="rk">Sacubitril / Valsartan</span></td><td>Sacubitril inhibits <b>neprilysin</b> (↑ vasodilatory/natriuretic peptides ANP, BNP, bradykinin) + Valsartan blocks AT₁ → ↑ natriuresis, VD, ↓↓ mortality &amp; hospitalization.</td><td><span class="rk">Hypotension</span>, hyperkalemia, angioedema, renal worsening.</td><td><b>STRICT CI with ACEI:</b> allow <span class="rk">36-hour washout</span> (<span class="bk-tag">BOOK</span> p.286) when switching from ACEI to ARNI to prevent fatal angioedema. <span class="bk-tag">BOOK</span> Expensive vs ACEI.</td></tr>
+<tr><td><b>Pillar 1B · ACEIs</b><br/><span class='sub-note'>Standard RAAS if no ARNI</span></td><td>Enalapril · Ramipril · Captopril · Lisinopril</td><td>↓ Ang II &amp; aldosterone + ↑ bradykinin → ↓ preload, ↓ afterload, ↓ cardiac remodeling &amp; mortality.</td><td>Dry cough, angioedema (bradykinin), hyperkalemia, hypotension.</td><td>CI: pregnancy, bilateral renal artery stenosis, prior angioedema, K⁺ &gt; upper limit, within 36 h of ARNI.</td></tr>
+<tr><td><b>Pillar 1C · ARBs</b><br/><span class='sub-note'>ACEI-intolerant option</span></td><td>Valsartan · Losartan · Candesartan</td><td>Block AT₁ receptors without inhibiting ACE/bradykinin breakdown.</td><td>Hyperkalemia, hypotension, teratogenicity; <b>far less cough/angioedema</b>.</td><td>Use as Pillar 1 when patient cannot tolerate ACEI cough (and ARNI unavailable).</td></tr>
+<tr><td><b>Pillar 2 · β-Blockers</b><br/><span class='sub-note'>Evidence-proven 3</span></td><td><span class="rk">Metoprolol succinate</span><br/><span class="rk">Bisoprolol · Carvedilol</span></td><td>Block β1 toxic SNS drive → ↓ HR, ↓ arrhythmias, ↓ renin release, reverse LV remodeling &amp; ↓ sudden cardiac death.<br/>Carvedilol also blocks β2 &amp; α1 (VD).</td><td>Bradycardia, AV block, hypotension, transient fatigue/worsening congestion if titrated too fast.</td><td><b>Initiate ONLY when stable &amp; decongested</b> (NOT acute decompensated HF); <span class="rk">start low, titrate slowly q2wk</span>.<br/><span class='var-tag'>↕ PM-09</span> Slides specify <b>Metoprolol succinate</b>; Book writes metoprolol generically.</td></tr>
+<tr><td><b>Pillar 3 · MRAs</b><br/><span class='sub-note'>Aldosterone blockers</span></td><td><span class="rk">Spironolactone</span><br/><span class="rk">Eplerenone</span></td><td>Antagonize distal collecting-duct mineralocorticoid receptors → ↓ Na⁺/H₂O retention, ↓ myocardial fibrosis/remodeling, ↑ survival.</td><td><b>Hyperkalemia</b>.<br/>Spironolactone: endocrine anti-androgenic ADRs (<span class="rk">gynecomastia</span>, breast tenderness, sexual/menstrual changes).</td><td><b>Eplerenone</b> is selective (does NOT cause gynecomastia). Check baseline &amp; serial serum K⁺ &amp; renal function.</td></tr>
+<tr><td><b>Pillar 4 · SGLT2i</b><br/><span class='sub-note'>Metabolic / renal pillar</span></td><td><span class="rk">Dapagliflozin · Empagliflozin</span></td><td>Inhibit proximal tubule SGLT2 → mild osmotic diuresis + natriuresis → ↓ cardiac filling pressures &amp; CV/renal mortality <b>even in NON-diabetics</b>.</td><td><span class="rk">Genital fungal infections</span>, volume depletion/hypotension, small initial dip in eGFR, rare <b>euglycemic DKA</b>.</td><td>Indicated across ALL EF phenotypes (HFrEF, HFmrEF, HFpEF). Interrupt during major acute illness, prolonged fasting, or surgery.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L5 · HF · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab is-active" href="#sheet-14" style="background:#3730A3;color:#FFFFFF;">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-15" style="--accent-grp:#3730A3;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 5 · PART 2 OF 3 · DIURETICS, DIGOXIN (PK &amp; DIGIBIND), IVABRADINE &amp; INOTROPES</div>
+            <h1 class="sh-h1">Symptomatic Decongestion, Positive Inotropes (Digoxin Complete Profile), BiDil, Vericiguat &amp; IV Support</h1>
+          </div>
+          <div class="sh-pg">PAGE 15 OF 24</div>
+        </div><div class="sh-banner"><b>Critical Survival Distinction:</b> Loop diuretics (furosemide) &amp; digoxin <b>relieve symptoms &amp; hospitalizations</b> rapidly, but they <b>do NOT reduce mortality</b> — never let them replace the 4 GDMT pillars!</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:16%;"/><col style="width:24%;"/><col style="width:16%;"/><col style="width:22%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Agent / Class</th><th>Mechanism &amp; Pharmacokinetics</th><th>Indications</th><th>Adverse Effects / Toxicity</th><th>Cautions, Monitoring &amp; Antidote</th></tr></thead><tbody><tr><td><b>Loop Diuretics</b><br/><span class='sub-note'><span class="rk">Furosemide</span> · Bumetanide · Torsemide</span><br/>(+ Thiazides: Metolazone)</td><td>Block <b>Na⁺-K⁺-2Cl⁻</b> cotransporter in thick ascending loop of Henle → rapid potent natriuresis &amp; decongestion.<br/>Thiazides (metolazone) add distal sequential nephron block.</td><td>Rapid relief of <b>pulmonary &amp; peripheral congestion</b> (IV in ADHF; oral maintenance). Does NOT lower mortality.</td><td><span class="rk">Hypokalemia</span> (↑↑ digoxin toxicity!), dehydration, <span class="bk-tag">BOOK</span> metabolic alkalosis, <b>hypocalcemia</b>, hypomagnesemia, hyperuricemia, <b>ototoxicity</b> (high-dose IV).</td><td>Hypokalemia precipitates fatal <b>digoxin arrhythmias</b> → check K⁺/Mg²⁺. Note calcium contrast: Loops = <b>Hypo-Ca²⁺</b> vs. Thiazides = <b>Hyper-Ca²⁺</b>.</td></tr>
+<tr><td><b>Digoxin</b><br/><span class='sub-note'>Cardiac glycoside</span></td><td>Inhibits <b>Na⁺/K⁺-ATPase</b> (competes at K⁺ site) → ↑ Na⁺ᵢ → ↓ NCX efflux → ↑ Ca²⁺ᵢ (<b>+ve inotropy</b>); ↑ vagal tone → ↓ AV conduction.<br/><span class="bk-tag">BOOK</span> <b>PK:</b> t½ = <span class="rk">36 h</span> (steady 1 wk), <b>renal P-gp excretion</b>, window <span class="rk">0.5–1.2 ng/mL</span>.<br/><b>ECG:</b> ↑ PR, ↓ QT, 'hockey-stick' ST.</td><td>• Chronic HFrEF remaining symptomatic despite GDMT<br/>• <b>HF + Atrial Fibrillation</b> rate control.</td><td>• Early GI: anorexia, N/V<br/>• CNS: confusion, blurred / <span class="rk">yellow-green vision (xanthopsia)</span><br/>• Cardiac: bradycardia, AV block, ventricular arrhythmias.<br/>Triggers: hypo-K⁺, hypo-Mg²⁺, hyper-Ca²⁺, CKD, verapamil/quinidine/amiodarone.</td><td><b><span class="bk-tag">BOOK</span> 5-Step Digoxin Toxicity Management:</b><br/>1. Stop digoxin<br/>2. Stop K⁺-depleting diuretics<br/>3. Give K⁺ (if hypokalemic &amp; no AV block)<br/>4. Antiarrhythmic (lidocaine) if needed<br/>5. <b><span class="rk">Digibind (Digoxin-Fab antibody)</span></b> (MOST SPECIFIC!).</td></tr>
+<tr><td><b>Ivabradine</b><br/><span class='sub-note'>Step-3 If blocker</span></td><td>Selectively blocks SA-node funny current (If) → ↓ HR without negative inotropy or ↓ BP.</td><td>Symptomatic HFrEF in <b>sinus rhythm</b> with <span class="rk">resting HR ≥ 70 bpm</span> despite max tolerated β-blocker.</td><td>Bradycardia, phosphenes (visual brightness), AF risk.</td><td>Ineffective in atrial fibrillation (needs sinus rhythm).</td></tr>
+<tr><td><b>Hydralazine + ISDN</b><br/><span class='sub-note'>Fixed combo (BiDil)</span></td><td>Hydralazine (arteriolar VD ↓ afterload + <span class="bk-tag">BOOK</span> reduces nitrate tolerance) + ISDN (venodilator ↓ preload).</td><td>• <b>Black patients</b> with symptomatic HFrEF (↓ mortality)<br/>• Alternative when ACEI/ARB/ARNI CI (CKD/hyperK⁺).</td><td>Headache, flushing, hypotension, hydralazine lupus.</td><td>NEVER combine with sildenafil/PDE-5 inhibitors (fatal hypotension).</td></tr>
+<tr><td><b>Vericiguat &amp; Inotropes</b><br/><span class='sub-note'>sGC stimulator · <span class="rk">Dobutamine · Milrinone</span> · <span class="bk-tag">BOOK</span> Dopamine</span></td><td>• <b>Vericiguat:</b> Direct sGC stimulator (NO → sGC↑ → cGMP↑).<br/>• <b>Dobutamine:</b> β₁ agonist (↑ cAMP → ↑ inotropy).<br/>• <b>Milrinone:</b> PDE-3 inhibitor (inodilator).<br/>• <b>Dopamine:</b> Low D₁ renal; mid β₁; high α₁.</td><td>• Vericiguat: high-risk HFrEF with recent worsening.<br/>• IV Inotropes: <b>Cold &amp; Wet ADHF</b> (cardiogenic shock).</td><td>• Vericiguat: hypotension, anemia (CI pregnancy).<br/>• Dobutamine: tachyarrhythmias.<br/>• Milrinone: arrhythmias, hypotension (renally cleared).</td><td>Inotropes increase short-term perfusion in shock but ↑ long-term mortality (reserve for ICU rescue).</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L5 · HF · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab is-active" href="#sheet-14" style="background:#3730A3;color:#FFFFFF;">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-16" style="--accent-grp:#3730A3;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 5 · PART 3 OF 3 · ADHF 2×2 HEMODYNAMIC MATRIX, EF TARGETS &amp; DRUGS TO AVOID</div>
+            <h1 class="sh-h1">Acute Decompensated HF Profiles (2×2 Stevenson Matrix), EF Rules &amp; Contraindicated Drugs</h1>
+          </div>
+          <div class="sh-pg">PAGE 16 OF 24</div>
+        </div><div class="sh-banner">Assess two orthogonal clinical axes in every hospitalized decompensated HF patient: <b>Congestion</b> (Dry vs. Wet pulmonary edema) and <b>Perfusion</b> (Warm vs. Cold low output / cardiogenic shock). <span class='var-tag'>↕ PM-10</span> ADHF 2×2, Vericiguat, HFmrEF &amp; HF Contraindications are Slide-Exclusive updates.</div><div class="svg-holder"><svg viewBox="0 0 920 272" class="atlas-svg" role="img" aria-label="Acute Decompensated HF 2x2 Hemodynamic Quadrant and EF Targets">
+  <rect x="2" y="2" width="916" height="268" rx="10" fill="var(--svg-bg)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="16" y="23" font-size="12" font-weight="800" fill="var(--svg-teal)">VECTOR SCHEMATIC 3 · ADHF 2×2 STEVENSON HEMODYNAMIC MATRIX &amp; EF TREATMENT TARGETS</text>
+
+  <!-- Axes Labels -->
+  <text x="268" y="45" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-em)">DRY (No Pulmonary Edema / Normal PCWP)</text>
+  <text x="683" y="45" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-sig)">WET (Congestion / Pulmonary Edema)</text>
+
+  <rect x="16" y="54" width="58" height="82" rx="6" fill="var(--svg-em-bg)" stroke="var(--svg-em)" stroke-width="1.2"/>
+  <text x="45" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-em)">
+    <tspan x="45" dy="0">WARM</tspan>
+    <tspan x="45" dy="14" font-size="9.5" fill="var(--svg-ink)">Good BP</tspan>
+  </text>
+
+  <rect x="16" y="144" width="58" height="82" rx="6" fill="var(--svg-sig-bg)" stroke="var(--svg-sig)" stroke-width="1.2"/>
+  <text x="45" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-sig)">
+    <tspan x="45" dy="0">COLD</tspan>
+    <tspan x="45" dy="14" font-size="9.5" fill="var(--svg-ink)">Low COP</tspan>
+  </text>
+
+  <!-- 4 Quadrants -->
+  <!-- Warm & Dry -->
+  <rect x="82" y="54" width="372" height="82" rx="8" fill="var(--svg-em-bg)" stroke="var(--svg-em)" stroke-width="1.5"/>
+  <text x="94" y="75" font-size="11" font-weight="800" fill="var(--svg-em)">Profile A · WARM &amp; DRY (Compensated Goal)</text>
+  <text x="94" y="94" font-size="9.7" fill="var(--svg-ink)">
+    <tspan x="94" dy="0">• Adequate perfusion + no congestion.</tspan>
+    <tspan x="94" dy="15">• Action: Continue &amp; titrate 4-Pillar GDMT (ARNI/ACEI + BB + MRA + SGLT2i).</tspan>
+  </text>
+
+  <!-- Warm & Wet -->
+  <rect x="462" y="54" width="442" height="82" rx="8" fill="var(--svg-amb-bg)" stroke="var(--svg-amb)" stroke-width="1.5"/>
+  <text x="474" y="75" font-size="11" font-weight="800" fill="var(--svg-amb)">Profile B · WARM &amp; WET (Most Common Acute Congestion)</text>
+  <text x="474" y="94" font-size="9.6" fill="var(--svg-ink)">
+    <tspan x="474" dy="0">• Pulmonary / peripheral edema with adequate systemic BP.</tspan>
+    <tspan x="474" dy="15" font-weight="700">• Action: Rapid IV Loop Diuretics + IV Vasodilator (Nitroglycerin / Nitroprusside).</tspan>
+  </text>
+
+  <!-- Cold & Dry -->
+  <rect x="82" y="144" width="372" height="82" rx="8" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="1.5"/>
+  <text x="94" y="165" font-size="11" font-weight="800" fill="var(--svg-teal)">Profile L · COLD &amp; DRY (Hypoperfusion / Underfilled)</text>
+  <text x="94" y="184" font-size="9.6" fill="var(--svg-ink)">
+    <tspan x="94" dy="0">• Low cardiac output without elevated filling pressures.</tspan>
+    <tspan x="94" dy="15">• Action: Small fluid challenge vs. short-term inotrope; hold VD/diuretics.</tspan>
+  </text>
+
+  <!-- Cold & Wet -->
+  <rect x="462" y="144" width="442" height="82" rx="8" fill="var(--svg-sig-bg)" stroke="var(--svg-sig)" stroke-width="1.6"/>
+  <text x="474" y="165" font-size="11" font-weight="800" fill="var(--svg-sig)">Profile C · COLD &amp; WET (Cardiogenic Shock — Critical Care)</text>
+  <text x="474" y="184" font-size="9.6" fill="var(--svg-ink)">
+    <tspan x="474" dy="0">• Low output + hypotension + severe pulmonary congestion.</tspan>
+    <tspan x="474" dy="15" font-weight="700" fill="var(--svg-sig)">• Action: Urgent ICU · IV Inotropes (Dobutamine / Milrinone) + careful IV Loop.</tspan>
+  </text>
+
+  <!-- Bottom EF Classification Strip -->
+  <rect x="16" y="234" width="888" height="28" rx="6" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="460" y="252" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--svg-ink)">
+    <tspan fill="var(--svg-teal)">EF TARGETS:</tspan> HFrEF (≤40%) = 4 Pillars (ARNI/ACEI/ARB + BB + MRA + SGLT2i) <tspan fill="var(--svg-amb)">|</tspan> HFmrEF (41–49%) = SGLT2i ± others <tspan fill="var(--svg-amb)">|</tspan> HFpEF (≥50%) = SGLT2i + Loops <tspan fill="var(--svg-amb)">|</tspan> <tspan fill="var(--svg-sig)">HFimpEF = Continue GDMT!</tspan>
+  </text>
+</svg></div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:28%;"/><col style="width:24%;"/><col style="width:48%;"/></colgroup><thead><tr><th>✗ Contraindicated Drug Class in HFrEF</th><th>Classic Examples</th><th>Harmful Mechanism / Why They Worsen Heart Failure</th></tr></thead><tbody><tr><td><b><span class="rk">NSAIDs</span></b></td><td>Ibuprofen · Diclofenac · Naproxen</td><td>Inhibit renal vasodilatory prostaglandins (PGE₂/PGI₂) → Na⁺ &amp; water retention + ↓ GFR + diuretic resistance → rapid pulmonary congestion &amp; hospitalization.</td></tr>
+<tr><td><b><span class="rk">Thiazolidinediones (TZDs)</span></b></td><td>Pioglitazone · Rosiglitazone</td><td>Activate PPAR-γ in collecting duct → ↑ ENaC-mediated Na⁺ reabsorption &amp; fluid retention → severe volume overload &amp; HF decompensation.</td></tr>
+<tr><td><b><span class="rk">Non-DHP Calcium Blockers</span></b></td><td>Verapamil · Diltiazem</td><td>Potent cardiac L-type Ca²⁺ channel blockade → strong <b>negative inotropy</b> → further depresses already failing systolic ejection fraction.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L5 · HF · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab is-active" href="#sheet-14" style="background:#3730A3;color:#FFFFFF;">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-17" style="--accent-grp:#6D28D9;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 6 · PART 1 OF 3 · ARRHYTHMIA MECHANISMS, TRIAGE &amp; CLASS I (Na⁺ BLOCKERS)</div>
+            <h1 class="sh-h1">Arrhythmia Genesis, Hemodynamic Triage &amp; Vaughan-Williams Class I (IA, IB, IC)</h1>
+          </div>
+          <div class="sh-pg">PAGE 17 OF 24</div>
+        </div><div class="sh-banner"><b>Rule #1 of Emergency Arrhythmias:</b> Assess <b>Hemodynamic Stability FIRST!</b> If UNSTABLE (shock, hypotension, ischemic chest pain, acute pulmonary edema, altered mental status) → <span class="rk">Urgent Electrical Therapy (Defibrillation / Cardioversion)</span> supersedes drugs. <b>Triggers:</b> Cardiac ischemia/scar · Drugs (digoxin, proarrhythmics, stimulants) · Electrolyte/metabolic (<span class="rk">hypo/hyperK⁺, hypoMg²⁺, hypoxia, hyperthyroidism</span>) · Autonomic/OSA.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:15%;"/><col style="width:16%;"/><col style="width:23%;"/><col style="width:18%;"/><col style="width:28%;"/></colgroup><thead><tr><th>Class / Subclass</th><th>Drugs</th><th>Channels, AP &amp; ECG Effect</th><th>Primary Uses</th><th>Toxicity, PK &amp; Signature ADRs</th></tr></thead><tbody><tr><td><b>Mechanisms &amp; Fast vs. Slow AP</b></td><td>3 Mechanisms:<br/>• Automaticity<br/>• Triggered<br/>• Re-entry</td><td>• <b>Fast AP (Atria/Vent/Purkinje):</b> Ph 0 = Na⁺ (Class I); Ph 3 = K⁺ (Class III).<br/>• <b>Slow AP (SAN/AVN):</b> Ph 0 = Ca²⁺ (Class IV); Ph 4 = If/Ca²⁺ (Class 0, II). No Ph 1 or Ph 2!</td><td>Block <b>Na⁺</b> (slow conduction), <b>β1/If/Ca²⁺</b> (slow SAN/AVN), or <b>K⁺</b> (prolong ERP).</td><td>Re-entry is the main mechanism driving SVT, atrial flutter, and scar-related monomorphic VT.</td></tr>
+<tr><td><b>Class IA</b><br/><span class='sub-note'>Moderate Na⁺ + K⁺ block</span></td><td><span class="rk">Quinidine</span><br/><span class="rk">Procainamide</span><br/>Disopyramide</td><td>Moderately ↓ Phase 0 slope + blocks K⁺ → <span class="rk">stretches AP duration &amp; ERP (↑ QT)</span>.</td><td>Broad atrial &amp; ventricular arrhythmias (high toxicity restricts routine use); procainamide in WPW/stable VT.</td><td>• <b>Quinidine:</b> <span class="bk-tag">BOOK</span> <b>Diarrhea (most common)</b>, thrombocytopenia, <span class="rk">cinchonism</span> (tinnitus, dizziness, blurred vision), <b>QT prolongation → Torsades de Pointes / quinidine syncope</b> (tx: <b>MgSO₄</b>).<br/>• <b>Procainamide:</b> <span class="rk">Drug-induced SLE / lupus</span>.<br/>• <b>Disopyramide:</b> Anticholinergic, worsens HF.</td></tr>
+<tr><td><b>Class IB</b><br/><span class='sub-note'>Mild Na⁺ block</span></td><td><span class="rk">Lidocaine</span><br/>Mexiletine</td><td>Preferentially binds inactivated Na⁺ channels in <b>depolarized / ischemic tissue</b> → <span class="rk">shrinks AP duration (↓ APD)</span>.</td><td><b>Ventricular arrhythmias ONLY</b> (post-MI VT/VF &amp; <span class="bk-tag">BOOK</span> digoxin-induced ventricular arrhythmia).</td><td>• <b>Lidocaine:</b> Extensive <span class="bk-tag">BOOK</span> <span class="rk">first-pass hepatic metabolism</span> → <b>IV ONLY</b> (ineffective orally).<br/>• <b>Mexiletine:</b> Oral equivalent.<br/>• High risk of <b>CNS toxicity</b> (paresthesia, tremor, slurred speech, convulsions).</td></tr>
+<tr><td><b>Class IC</b><br/><span class='sub-note'>Strong Na⁺ block</span></td><td><span class="rk">Flecainide</span><br/>Propafenone</td><td>Markedly ↓ Phase 0 slope → <span class="rk">powerful conduction slowing (↑ QRS)</span> with NO change in AP duration.</td><td>Rhythm control in atrial fibrillation / SVT in <b>structurally normal hearts ONLY</b>.</td><td><b>SEVERE proarrhythmic risk / ↑ mortality in <span class="rk">structural heart disease / prior MI</span></b> (CI in CAD or HF).</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L6 · ARRHYTH · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab is-active" href="#sheet-17" style="background:#6D28D9;color:#FFFFFF;">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-18" style="--accent-grp:#6D28D9;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 6 · PART 2 OF 3 · CLASSES II, III, IV, CLASS 0, ADENOSINE, MgSO₄ &amp; ATROPINE</div>
+            <h1 class="sh-h1">Nodal Slowers, K⁺ Blockers (Amiodarone Complete Profile), Adenosine, MgSO₄, Digoxin &amp; Atropine</h1>
+          </div>
+          <div class="sh-pg">PAGE 18 OF 24</div>
+        </div><div class="sh-banner"><b>Amiodarone Exam Paradox:</b> Covers Classes <b>I, II, III &amp; IV</b> and markedly prolongs QT, YET has the <b>lowest Torsades de Pointes risk</b> among Class III drugs. <b>BOOK Pharmacokinetics:</b> Very lipophilic (<span class="rk">Vd ~60 L/kg</span>), huge <span class="rk">t½ = 60–90 days</span> → requires loading dose; CYP3A4 substrate.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:16%;"/><col style="width:22%;"/><col style="width:17%;"/><col style="width:23%;"/><col style="width:22%;"/></colgroup><thead><tr><th>Class / Drug</th><th>Mechanism of Action</th><th>Primary Uses</th><th>Adverse Effects &amp; Toxicities</th><th>Monitoring, Contraindications &amp; Pearls</th></tr></thead><tbody><tr><td><b>Class II · β-Blockers</b><br/><span class='sub-note'>Metoprolol, Propranolol, Bisoprolol, <span class="rk">Esmolol</span></span></td><td>β1 block → ↓ cAMP → ↓ Ca²⁺ influx → ↓ SAN Phase 4 slope (↓ HR) &amp; ↓ AVN conduction.</td><td>1st-line rate control in AF/flutter, SVT recurrence, post-MI VT. <b>Esmolol IV:</b> ultra-short t½ for acute surgical tachycardia.</td><td>Bradycardia, AV block, fatigue, hypotension, bronchospasm (non-sel), acute HF worsening, masks hypoglycemia.</td><td>Excellent safety &amp; survival profile in CAD/post-MI; avoid abrupt withdrawal.</td></tr>
+<tr><td><b>Class III · Amiodarone</b><br/><span class='sub-note'>(+ <span class="bk-tag">BOOK</span> Sotalol, Dronedarone, Ibutilide, Dofetilide)</span></td><td>Blocks K⁺ channels → prolongs Phase 3 &amp; ERP (↑ QT). Amiodarone also blocks Na⁺ (I), β (II), and Ca²⁺ (IV). <b>Sotalol</b> = II + III (high TdP!).</td><td>Wide-spectrum: AF rhythm control, stable monomorphic VT &amp; pulseless VT/VF. (Sotalol/dofetilide for AF rhythm; dronedarone ↑ HF).</td><td>• <b>Lungs:</b> <span class="rk">Pulmonary fibrosis / pneumonitis</span> (most serious/fatal — dry cough, dyspnea)<br/>• <b>Thyroid:</b> hypo- OR hyperthyroidism (iodine load)<br/>• <b>Liver:</b> hepatitis · <b>Eyes:</b> corneal deposits<br/>• <b>Skin:</b> photosensitivity, blue-gray tint.</td><td><b><span class="bk-tag">BOOK</span> Baseline &amp; Serial Monitoring:</b><br/>• <span class="rk">Annual chest X-ray</span> (lungs)<br/>• <span class="rk">Liver enzymes q6 months</span><br/>• Thyroid (TFTs) + eye checks.<br/>CYP3A4 / P-gp inhibitor (↑ warfarin &amp; digoxin levels).</td></tr>
+<tr><td><b>Class IV · CCBs</b><br/><span class='sub-note'>Verapamil &amp; Diltiazem</span></td><td>Block nodal L-type Ca²⁺ channels → slow AV node Phase 0 → ↑ AVN refractory period.</td><td>SVT termination/prevention &amp; AF/flutter rate control. <b>Not effective for VT.</b></td><td>Bradycardia, AV block, hypotension, worsening HFrEF, peripheral edema, constipation (verapamil).</td><td>CI in HFrEF, bradycardia/heart block, &amp; pre-excited AF (WPW). Do not combine with β-blockers or digoxin.</td></tr>
+<tr><td><b><span class="bk-tag">BOOK</span> Class 0 · Ivabradine</b><br/><span class='sub-note'><span class='var-tag'>↕ PM-11</span> Class 0 in Book</span></td><td>Blocks sinoatrial funny (If) Na⁺/K⁺ current → slows Phase 4 spontaneous depolarization → ↓ HR.</td><td>Chronic stable angina &amp; HFrEF in sinus rhythm (no effect on AV conduction or contractility).</td><td>Bradycardia, luminous visual disturbances (phosphenes), AF.</td><td>Book places Ivabradine inside Vaughan-Williams table as <b>Class 0</b>; slides teach it inside L4/L5.</td></tr>
+<tr><td><b>Adenosine</b><br/><span class='sub-note'>Acute SVT reset switch</span></td><td>Activates nodal A₁ receptors → ↑ K⁺ efflux (hyperpolarization) + ↓ Ca²⁺ influx → transient complete AV block.</td><td><b>Drug of choice for acute stable AVN-dependent SVT</b> (2nd step after vagal maneuvers).</td><td>Flushing, chest pressure, dyspnea, transient sinus pause/AV block, <b>sense of impending doom</b>.</td><td><b>Ultra-short t½ (&lt; 10 sec)</b> → rapid IV bolus + saline flush. Antagonized by caffeine/theophylline; potentiated by dipyridamole. <b>CI: Asthma &amp; pulseless VT/VF.</b></td></tr>
+<tr><td><b>Magnesium Sulfate, Digoxin &amp; Atropine</b></td><td>• <b>MgSO₄:</b> Stabilizes myocytes / blocks EADs.<br/>• <b>Digoxin:</b> ↑ vagal tone → ↑ AVN ERP.<br/>• <b>Atropine:</b> Muscarinic M₂ blocker → removes vagal brake on SAN/AVN.</td><td>• <b>MgSO₄:</b> <span class="rk">DOC for Torsades de Pointes</span>.<br/>• <b>Digoxin:</b> AF rate control in HF.<br/>• <b>Atropine:</b> IV acute <b>symptomatic bradycardia</b> bridge.</td><td>• <b>Atropine:</b> Tachycardia, dry mouth, blurred vision, urinary retention (anticholinergic).<br/>• <b>Digoxin:</b> Yellow vision, arrhythmias.</td><td>Atropine is a bridge to transcutaneous/permanent pacing in persistent conduction disease (ineffective in infranodal block).</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L6 · ARRHYTH · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab is-active" href="#sheet-17" style="background:#6D28D9;color:#FFFFFF;">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-19" style="--accent-grp:#6D28D9;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">LECTURE 6 · PART 3 OF 3 · ACTION POTENTIAL DIAGRAM &amp; CLINICAL RHYTHM PROTOCOLS</div>
+            <h1 class="sh-h1">Action Potential Targets Diagram &amp; Stepwise Emergency / Atrial Fibrillation Algorithms</h1>
+          </div>
+          <div class="sh-pg">PAGE 19 OF 24</div>
+        </div><div class="sh-banner"><b>Atrial Fibrillation Rule:</b> Rate control, Rhythm control, and Stroke prevention are <b>three completely separate therapeutic decisions</b> evaluated simultaneously in every AF/flutter patient.</div><div class="svg-holder"><svg viewBox="0 0 920 272" class="atlas-svg" role="img" aria-label="Fast Ventricular vs Slow Nodal Action Potential Drug Sites">
+  <rect x="2" y="2" width="916" height="268" rx="10" fill="var(--svg-bg)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="16" y="23" font-size="12" font-weight="800" fill="var(--svg-teal)">VECTOR SCHEMATIC 4 · VAUGHAN-WILLIAMS DRUG TARGETS ON FAST MYOCARDIAL VS. SLOW NODAL ACTION POTENTIALS</text>
+
+  <!-- LEFT: FAST RESPONSE VENTRICULAR AP -->
+  <rect x="16" y="36" width="440" height="222" rx="8" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="236" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-ink)">FAST-RESPONSE AP (Atria, Ventricles, His-Purkinje · RMP −90 mV)</text>
+
+  <!-- Axes & Grid -->
+  <line x1="48" y1="212" x2="430" y2="212" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <line x1="48" y1="72" x2="48" y2="212" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="43" y="204" text-anchor="end" font-size="9.5" fill="var(--svg-mut)">−90</text>
+  <text x="43" y="94" text-anchor="end" font-size="9.5" fill="var(--svg-mut)">+20</text>
+
+  <!-- Fast AP curve -->
+  <path d="M 52,200 L 116,200 L 130,88 L 142,106 L 245,108 L 325,200 L 420,200" fill="none" stroke="var(--svg-ink)" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Class I slowed phase 0 dashed -->
+  <path d="M 116,200 L 160,106" fill="none" stroke="var(--svg-sig)" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Class IA/III prolonged repolarization -->
+  <path d="M 245,108 L 372,200" fill="none" stroke="var(--svg-amb)" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Class IB shortened repolarization -->
+  <path d="M 218,108 L 288,200" fill="none" stroke="var(--svg-em)" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Phase badges & annotations positioned cleanly in whitespace -->
+  <text x="52" y="136" font-size="9" font-weight="800" fill="var(--svg-sig)">Phase 0 (Na⁺)</text>
+  <line x1="108" y1="140" x2="121" y2="144" stroke="var(--svg-sig)" stroke-width="1.2"/>
+  <text x="150" y="80" font-size="9.6" font-weight="700" fill="var(--svg-ink)">Ph 1 (K⁺) → Ph 2 (Ca²⁺/K⁺)</text>
+  <text x="328" y="128" font-size="10" font-weight="800" fill="var(--svg-amb)">Phase 3 (K⁺ efflux)</text>
+  <text x="236" y="230" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="236" dy="0">Class IA: ↓ Ph 0 + ↑ APD (↑ QT) · Class IB: ↓ APD (ischemia) · Class IC: ↓↓ Ph 0</tspan>
+    <tspan x="236" dy="15" fill="var(--svg-amb)">Class III (Amiodarone / Sotalol / Ibutilide / Dofetilide): K⁺ block → ↑ APD &amp; ERP (↑ QT)</tspan>
+  </text>
+
+  <!-- RIGHT: SLOW RESPONSE NODAL AP -->
+  <rect x="468" y="36" width="436" height="222" rx="8" fill="var(--svg-surf)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="686" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-ink)">SLOW-RESPONSE AP (SA &amp; AV Nodes · MDP −60 mV · No Ph 1/2)</text>
+
+  <line x1="504" y1="212" x2="884" y2="212" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <line x1="504" y1="72" x2="504" y2="212" stroke="var(--svg-grid)" stroke-width="1.2"/>
+  <text x="498" y="196" text-anchor="end" font-size="9.5" fill="var(--svg-mut)">−60</text>
+  <text x="498" y="156" text-anchor="end" font-size="9.5" fill="var(--svg-mut)">−40</text>
+  <!-- Threshold dashed -->
+  <line x1="504" y1="154" x2="884" y2="154" stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Baseline Slow Nodal AP -->
+  <path d="M 510,194 L 584,154 C 602,114 620,98 636,98 C 657,98 680,152 708,194 L 782,154" fill="none" stroke="var(--svg-ink)" stroke-width="2.5"/>
+  <!-- Shifted slower Phase 4 + lower Phase 0 -->
+  <path d="M 510,194 L 626,154 C 646,128 660,116 676,116 C 696,116 718,160 746,194" fill="none" stroke="var(--svg-teal)" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <text x="510" y="96" font-size="8.8" font-weight="800" fill="var(--svg-teal)">
+    <tspan x="510" dy="0">Ph 4 (If + T-Ca²⁺):</tspan>
+    <tspan x="510" dy="11">Class II (β1) &amp;</tspan>
+    <tspan x="510" dy="11">Class 0 (Ivabradine)</tspan>
+  </text>
+  <line x1="544" y1="124" x2="544" y2="170" stroke="var(--svg-teal)" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+  <text x="720" y="80" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--svg-sig)">Ph 0 (L-Ca²⁺): Class IV (Verapamil / Diltiazem)</text>
+  <line x1="654" y1="84" x2="640" y2="96" stroke="var(--svg-sig)" stroke-width="1.2"/>
+
+  <text x="738" y="114" font-size="9.3" font-weight="800" fill="var(--svg-em)">
+    <tspan x="738" dy="0">Adenosine (A1):</tspan>
+    <tspan x="738" dy="12">↑ K⁺ efflux (hyperpolarizes)</tspan>
+    <tspan x="738" dy="12">+ ↓ Ca²⁺ influx → AV block</tspan>
+  </text>
+  <text x="686" y="230" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-ink)">
+    <tspan x="686" dy="0">Slowed Ph 4 slope → ↓ Heart Rate | Slowed Ph 0 upstroke → ↑ AV ERP</tspan>
+    <tspan x="686" dy="15" fill="var(--svg-teal)">Other: Digoxin (vagal ↑ AV ERP) · Atropine (M2 block ↑ SAN/AVN) · MgSO4 (TdP DOC)</tspan>
+  </text>
+</svg></div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:20%;"/><col style="width:26%;"/><col style="width:27%;"/><col style="width:27%;"/></colgroup><thead><tr><th>Clinical Syndrome</th><th>Step 1 / Pillar 1</th><th>Step 2 / Pillar 2</th><th>Step 3–4 / Crucial Trap</th></tr></thead><tbody><tr><td><b>Atrial Fibrillation &amp; Flutter (3 Pillars)</b></td><td><b>1. Rate Control:</b> <span class="rk">β-blockers, Diltiazem, Verapamil</span> (Digoxin in selected HF patients).</td><td><b>2. Rhythm Control:</b> <span class="rk">Flecainide, Propafenone</span> (normal heart) · <b>Amiodarone, Sotalol, Dofetilide</b>.</td><td><b>3. Stroke Prevention:</b> DOACs (<span class="rk">Apixaban, Rivaroxaban, Dabigatran, Edoxaban</span>) or <b>Warfarin</b>.</td></tr>
+<tr><td><b>Supraventricular Tachycardia (SVT)</b></td><td>1. <b>Vagal maneuvers</b> (Valsalva / carotid sinus massage).</td><td>2. <span class="rk">IV Adenosine</span> (rapid push + flush; A₁ reset switch).</td><td>3. <b>β-blocker / Diltiazem / Verapamil</b> for recurrence → 4. <b>Catheter ablation</b> (definitive).</td></tr>
+<tr><td><b>VT / VF (Tachycardia)</b></td><td><b>Pulseless VT / VF:</b> Immediate high-quality CPR + <span class="rk">Defibrillation</span> (then Epinephrine, Amiodarone or Lidocaine).</td><td><b>Stable Monomorphic VT:</b> Pharmacological control → <span class="rk">Amiodarone, Lidocaine, or Procainamide</span>.</td><td><b>Trap:</b> Adenosine is <b>CONTRAINDICATED</b> in pulseless VT/VF; Torsades (polymorphic + ↑ QT) = <b>IV MgSO₄</b>.</td></tr>
+<tr><td><b>Bradyarrhythmia Escalation</b></td><td>1. <span class="rk">IV Atropine</span> (acute symptomatic bradycardia; removes M₂ vagal tone).</td><td>2. <b>Transcutaneous / Transvenous Pacing</b> (if atropine ineffective).</td><td>3. <b>Permanent Pacemaker</b> (definitive; drugs are NOT definitive for persistent block).</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">L6 · ARRHYTH · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab is-active" href="#sheet-17" style="background:#6D28D9;color:#FFFFFF;">L6 · ARRHYTH</a><a class="spine-tab" href="#sheet-20">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-20" style="--accent-grp:#B45309;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">GROUPINGS 1 · SHARED MECHANISMS ACROSS L1–L6 &amp; CRITICAL CUTOFFS / ANTIDOTES</div>
+            <h1 class="sh-h1">Cross-Lecture Shared Mechanisms (8 Axes) &amp; Critical Cutoffs / Antidotes</h1>
+          </div>
+          <div class="sh-pg">PAGE 20 OF 24</div>
+        </div><div class="sh-banner">Exams frequently test whether a drug from one lecture shares the exact receptor/channel mechanism or reflex adaptation of a drug taught in another lecture. Master these <b>8 mechanism axes</b> and the <b>5 high-alert cutoff/antidote pairs</b> below.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:20%;"/><col style="width:38%;"/><col style="width:42%;"/></colgroup><thead><tr><th>Shared Axis</th><th>Drugs Across Lectures</th><th>Practical Unifying Takeaway</th></tr></thead><tbody><tr><td><b>RAAS Axis Blockade</b></td><td>Aliskiren, ACEIs, ARBs (L1) · ARNI, MRAs (L5)</td><td>Never combine ACEI + ARNI (36 h washout) or ACEI + ARB/Aliskiren (hyperK⁺ / renal drop).</td></tr>
+<tr><td><b>β-Adrenergic Blockade</b></td><td>β-blockers (L1, L4, L5) · Labetalol (L2) · Class II (L6)</td><td>CI in asthma &amp; variant angina; never withdraw abruptly; carvedilol/labetalol add α1 VD.</td></tr>
+<tr><td><b>L-Type Ca²⁺ Blockade</b></td><td>Verapamil, Diltiazem, Nifedipine, Amlodipine (L2, L4) · Class IV (L6)</td><td>DHPs relax vessels (+reflex HR); non-DHPs slow SAN/AVN &amp; depress EF (avoid in HFrEF!).</td></tr>
+<tr><td><b>NO → ↑ cGMP Axis</b></td><td>Nitrates (L4) · Nitroprusside, Hydralazine, Nicorandil (L2/L4) · Sildenafil (L2, PDE-5i) · Vericiguat (L5, sGC)</td><td><b>ABSOLUTE CI:</b> Combining nitrates/nitroprusside/nicorandil with sildenafil/PDE-5i → fatal hypotension!</td></tr>
+<tr><td><b>K⁺ Channel Activation</b></td><td>Minoxidil, Diazoxide (L2) · Nicorandil (L4)</td><td>Hyperpolarize vascular smooth muscle; minoxidil topical hair growth; diazoxide inhibits insulin.</td></tr>
+<tr><td><b>Na⁺ Channel Blockade</b></td><td>Class IA, IB, IC (L6) · Ranolazine (late INa, L4)</td><td>Class IA ↑ QT (TdP); Class IB ↓ APD (ischemic VT); Class IC ↓↓ Ph 0 (CI structural CAD/HF).</td></tr>
+<tr><td><b>Renal Nephron Targets</b></td><td>Loops (TAL, L5) · Thiazides (DCT, L1) · MRAs/Amiloride (CD, L1/L5) · SGLT2i (PCT, L5)</td><td>Loops = Hypo-Ca²⁺; Thiazides = Hyper-Ca²⁺; MRAs/K⁺-sparing = Hyper-K⁺.</td></tr>
+<tr><td><b>α₁-Adrenoceptor Block</b></td><td>Prazosin, Doxazosin (L2) · Carvedilol, Labetalol (L1/L2/L5)</td><td>First-dose orthostatic syncope (give prazosin at bedtime); relaxes prostatic sphincter in BPH.</td></tr></tbody></table></div><div class="subtable-wrap"><div class="subtable-title">Critical Pharmacology Numbers &amp; Specific Antidote Quick-Reference</div><div class="tbl-wrap"><table class="atlas-tbl"><thead><tr><th>Critical Cutoff / Number</th><th>Exact Verified Value</th><th>Toxicology / Crisis Antidote Rule</th><th>Exact Intervention</th></tr></thead><tbody><tr><td>BP Target (General vs. DM/CKD) &amp; Crisis</td><td><b><span class="rk">&lt;140/90 · &lt;130/80 · &gt;180/120</span></b></td><td>Digoxin Overdose (Specific)</td><td><b><span class="rk">Digibind (Digoxin-Fab)</span></b> + stop loop + K⁺</td></tr>
+<tr><td>ACEI → ARNI Washout &amp; Nitrate-Free Gap</td><td><b><span class="rk">36 h washout</span></b> · <b><span class="rk">10–12 h/day</span></b></td><td>Nitroprusside Cyanide Toxicity</td><td><b><span class="rk">Na thiosulfate or Hydroxocobalamin (B12)</span></b></td></tr>
+<tr><td>Digoxin Window, t½ &amp; Steady State</td><td><b><span class="rk">0.5–1.2 ng/mL</span></b> · <b>36 h</b> · <b>1 wk</b></td><td>Torsades de Pointes (Quinidine/Sotalol)</td><td><b><span class="rk">IV Magnesium sulfate (MgSO₄)</span></b></td></tr>
+<tr><td>Amiodarone t½, Vd &amp; Statin Stop LFT</td><td><b><span class="rk">60–90 days</span></b> · 60 L/kg · <b>LFT &gt; 3× ULN</b></td><td>Niacin PGD₂ Cutaneous Flushing</td><td><b><span class="rk">Aspirin 30 min before Niacin</span></b></td></tr>
+<tr><td>Adenosine t½, Ivabradine HR &amp; GTN ACS Rule</td><td><b><span class="rk">&lt; 10 sec</span></b> · HR ≥ 50/70 · <b>3 SL / 15 min</b></td><td>Nitrate Methemoglobinemia</td><td><b><span class="rk">Methylene blue</span></b> (avoid PDE-5i for 24–48 h)</td></tr></tbody></table></div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">G1 · MECHANISMS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab is-active" href="#sheet-20" style="background:#B45309;color:#FFFFFF;">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-21" style="--accent-grp:#B45309;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">GROUPINGS 2 · DRUGS OF CHOICE IN SPECIFIC CLINICAL EXAM SCENARIOS</div>
+            <h1 class="sh-h1">First-Choice Drugs by Clinical Situation (12 High-Yield Exam Scenarios)</h1>
+          </div>
+          <div class="sh-pg">PAGE 21 OF 24</div>
+        </div><div class="sh-banner">These <b>12 clinical scenarios</b> capture the highest-yield first-line drugs of choice, guideline alternatives, and contraindication traps across Lectures 1–6 and the Pharmacology textbook.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:28%;"/><col style="width:34%;"/><col style="width:38%;"/></colgroup><thead><tr><th>Clinical Scenario</th><th>Drug(s) of Choice</th><th>Key Scenario Note / Trap</th></tr></thead><tbody><tr><td>HTN &lt; 55 yr vs. &gt; 55 yr / Black</td><td>&lt;55: <span class="rk">ACEI</span> · &gt;55/Black: <span class="rk">CCB / Thiazide</span></td><td>Add missing partner if BP uncontrolled</td></tr>
+<tr><td>HTN in Pregnancy (Chronic vs. Preeclampsia)</td><td>Chronic: <span class="rk">α-Methyldopa / Labetalol*</span> · Preeclampsia: <span class="rk">Labetalol / Hydralazine</span></td><td>*Book ranks labetalol #1 safety, nifedipine 2nd, methyldopa 3rd (PM-04)</td></tr>
+<tr><td>HTN + Diabetic Nephropathy / Albuminuria</td><td><span class="rk">ACE inhibitor</span> (or ARB)</td><td>Dilates efferent arteriole → ↓ intraglomerular pressure</td></tr>
+<tr><td>HTN + CKD (by Creatinine)</td><td>SCr &lt;2.8–3.0: <span class="rk">ACEI</span> · SCr &gt;3.0: <span class="rk">CCB</span> / Clonidine</td><td>Switch to CCB above threshold (PM-02: 3.0 slide vs 2.8 book)</td></tr>
+<tr><td>HTN + Asthma / COPD or PVD</td><td><span class="rk">CCB (DHP)</span> or ACEI/ARB</td><td>ALL β-blockers absolutely CI in asthma</td></tr>
+<tr><td>HTN + Benign Prostatic Hyperplasia (BPH)</td><td><span class="rk">α₁-blocker (Prazosin / Doxazosin)</span></td><td>1st dose at bedtime (syncope); avoid if HF (carvedilol ok)</td></tr>
+<tr><td>Hypertensive Emergency (&gt; 180/120 + TOD)</td><td><span class="rk">Na Nitroprusside / Labetalol / Fenoldopam (slow IV)</span></td><td>+ IV furosemide if volume overload; drop BP over hours</td></tr>
+<tr><td>Stable Angina vs. Variant Angina vs. Attack</td><td>Stable: <span class="rk">β-Blocker</span> · Variant: <span class="rk">CCB</span> · Attack: <span class="rk">SL GTN</span></td><td>β-Blockers CI in variant angina; call MD if 3 GTN / 15 min fail</td></tr>
+<tr><td>HFrEF (LVEF ≤ 40%) Survival Foundation</td><td><span class="rk">ARNI/ACEI/ARB + β-blocker + MRA + SGLT2i</span></td><td>Add BiDil in symptomatic Black patients; Digoxin/Loops for symptoms</td></tr>
+<tr><td>Pulmonary Arterial HTN (PAH)</td><td><span class="rk">Bosentan / Ambrisentan / Sildenafil</span></td><td>Sildenafil absolutely CI with nitrates/nitroprusside</td></tr>
+<tr><td>AVN-Dependent SVT / AF Rate Control</td><td>Acute SVT: <span class="rk">IV Adenosine</span> · AF Rate: <span class="rk">β-Blocker / Diltiazem / Verapamil</span></td><td>Digoxin only selected HF/AF; avoid AVN blockers in WPW</td></tr>
+<tr><td>Torsades de Pointes / Digoxin OD / Cyanide</td><td>TdP: <span class="rk">IV MgSO₄</span> · Digoxin: <span class="rk">Digibind</span> · Cyanide: <span class="rk">Na Thiosulfate / Vit B12</span></td><td>Memorize exact antidote triad for final SAQs/MCQs!</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">G2 · DOC MAP · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab is-active" href="#sheet-20" style="background:#B45309;color:#FFFFFF;">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-22" style="--accent-grp:#B45309;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">GROUPINGS 3 · REPEATED DRUGS ACROSS LECTURES, SHARED ADRs &amp; CONTRAINDICATIONS</div>
+            <h1 class="sh-h1">Same Drug Across Multiple Lectures, Shared Adverse Effect Clusters &amp; Cross-Lecture Contraindications</h1>
+          </div>
+          <div class="sh-pg">PAGE 22 OF 24</div>
+        </div><div class="sh-banner">A single cardiovascular drug changes therapeutic emphasis (or switches from 1st-line to Contraindicated!) across lectures. Use these matrices to prevent cross-topic exam traps.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:22%;"/><col style="width:11%;"/><col style="width:67%;"/></colgroup><thead><tr><th>Drug Appearing in Multiple Lectures</th><th>Lectures</th><th>How Its Role Shifts Across the Module</th></tr></thead><tbody><tr><td><b>β-Blockers</b></td><td>L1·L4·L5·L6</td><td>HTN (young/angina/thyrotoxicosis) → <b>1st choice stable angina, CI variant angina</b> → <b>Pillar 2 HFrEF</b> (metoprolol succinate/bisoprolol/carvedilol; stable only!) → <b>Class II</b> antiarrhythmic.</td></tr>
+<tr><td><b>Verapamil &amp; Diltiazem</b></td><td>L2·L4·L5·L6</td><td>HTN → alternative in stable / 1st choice variant angina → <b>AVOID in HFrEF (strong −ve inotropy)</b> → <b>Class IV 'AV slowers'</b> for SVT &amp; AF rate control.</td></tr>
+<tr><td><b>Nifedipine &amp; Amlodipine</b></td><td>L2·L4</td><td>HTN &amp; Raynaud's/claudication (ankle edema, reflex HR ↑ with short-acting nifedipine) → <b>1st choice variant angina</b>; safe partner with β-blockers.</td></tr>
+<tr><td><b>ACEIs &amp; ARBs</b></td><td>L1·L4·L5</td><td>HTN &amp; diabetic nephropathy → prevent LV remodeling post-MI (IHD) → <b>Pillar 1 HFrEF</b> (ACEI never within 36 h of ARNI; switch if SCr &gt; 2.8–3.0).</td></tr>
+<tr><td><b>Nitrates (GTN / ISDN / ISMN)</b></td><td>L2·L4·L5</td><td>Prototypical venodilator (↓ preload) → <b>angina attack (SL GTN) &amp; prophylaxis (ISMN + 10–12 h free window)</b> → combined with <b>hydralazine (BiDil)</b> in HFrEF.</td></tr>
+<tr><td><b>Diuretics (Thiazides vs. Loops)</b></td><td>L1·L2·L5</td><td>Thiazides: mild HTN &amp; Hyper-Ca²⁺ → Loops (furosemide): hypertensive pulmonary edema overload &amp; ADHF decongestion (no mortality benefit; Hypo-Ca²⁺).</td></tr>
+<tr><td><b>Digoxin &amp; Ivabradine</b></td><td>L4·L5·L6</td><td><b>Digoxin:</b> HF symptom/AF rate control (L5) + selected AF/flutter (L6, narrow window). <b>Ivabradine:</b> 2nd-line stable angina (HR ≥ 50, L4) → Step-3 HFrEF (sinus HR ≥ 70, L5) → <b>Class 0</b> (Book L6).</td></tr></tbody></table></div><div class="subtable-wrap"><div class="subtable-title">Shared Adverse Effect Clusters &amp; High-Alert Contraindicated Pairings</div><div class="tbl-wrap"><table class="atlas-tbl"><thead><tr><th>Shared Adverse Effect</th><th>Culprit Drugs Across Lectures</th><th>Must-Know Cross-Lecture Contraindicated Pairings / Rules</th></tr></thead><tbody><tr><td><b><span class="rk">Hyperkalemia</span></b></td><td>ACEIs · ARBs · ARNI · MRAs (spironolactone, eplerenone) · Amiloride/Triamterene</td><td>1. <b>Nitrates / Nitroprusside / Nicorandil + Sildenafil (PDE-5i)</b> → fatal hypotension.</td></tr>
+<tr><td><b><span class="rk">Dry Cough</span></b></td><td>ACEIs (bradykinin, common) · Amiodarone (pulmonary fibrosis — dangerous!)</td><td>2. <b>ACEI + ARNI (Sacubitril/Valsartan)</b> → severe angioedema (require <b>36 h washout</b>).</td></tr>
+<tr><td><b><span class="rk">Flushing &amp; Headache</span></b></td><td>Nitrates · Nicorandil · DHPs · Hydralazine · Adenosine · Niacin (+PG burning)</td><td>3. <b>Verapamil / Diltiazem + β-Blockers or Digoxin</b> → severe bradycardia / AV block / HF.</td></tr>
+<tr><td><b><span class="rk">Constipation / GI</span></b></td><td>Verapamil / Diltiazem · Ranolazine · Cholestyramine (steatorrhea/constipation)</td><td>4. <b>Nifedipine (vaso-selective CCB) + Nitrates</b> → hypotension + reflex tachycardia.</td></tr>
+<tr><td><b><span class="rk">Hepatotoxicity / Myopathy</span></b></td><td>Statins (+ gemfibrozil/CYP3A4i) · Fibrates · Niacin · Ezetimibe · Amiodarone · ERAs</td><td>5. <b>β-Blockers in Asthma or Variant Angina</b>; <b>Gemfibrozil + Statin</b> (rhabdomyolysis).</td></tr>
+<tr><td><b><span class="rk">Visual / CNS Changes</span></b></td><td>Sildenafil (blue) · Digoxin (yellow-green) · Ivabradine (phosphenes) · Amiodarone (cornea) · BB/Reserpine (depression)</td><td>6. <b>NSAIDs, TZDs, Non-DHP CCBs in HFrEF</b>; <b>Class IC in structural CAD/HF</b>; <b>Adenosine in Asthma/VT</b>.</td></tr></tbody></table></div></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">G3 · REPEATS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab is-active" href="#sheet-20" style="background:#B45309;color:#FFFFFF;">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-23" style="--accent-grp:#B45309;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">GROUPINGS 4 · COMPLETE SLIDE-VS-TEXTBOOK RECONCILIATION MATRIX (ALL 12 PHARMACOLOGY ITEMS)</div>
+            <h1 class="sh-h1">All 12 Lecture-Slide vs. Pharmacology Textbook Variances &amp; Exam Answer Rules</h1>
+          </div>
+          <div class="sh-pg">PAGE 23 OF 24</div>
+        </div><div class="sh-banner">Whenever lecture slides and the Pharmacology chapter differ on a numeric threshold, ranking, or drug list, learn <b>BOTH values</b> side-by-side so neither MCQ distractors nor SAQ rubrics catch you off guard.</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:12%;"/><col style="width:18%;"/><col style="width:24%;"/><col style="width:24%;"/><col style="width:22%;"/></colgroup><thead><tr><th>ID · Type</th><th>Topic</th><th>Lecture Slides Position</th><th>Pharmacology Textbook Position</th><th>Practical Exam Guidance</th></tr></thead><tbody><tr><td><b>PM-01</b><br/><span class='sub-note'>Contradiction</span></td><td>2nd-Choice Antihypertensives</td><td>Groups <b>α-methyldopa</b> under 'Adrenergic neuron blockers'; omits reserpine &amp; bosentan.</td><td>Groups <b>methyldopa + clonidine</b> under 'Central α₂ stimulants'; <b>reserpine</b> = neuron blocker; adds ERAs.</td><td>Check exact wording: slides = methyldopa neuron blocker; textbook = false transmitter α₂ stimulant.</td></tr>
+<tr><td><b>PM-02</b><br/><span class='sub-note'>Numerical</span></td><td>ACEI Serum Creatinine CI Cutoff</td><td>CKD table: ACEI if <b>SCr &lt; 3 mg/dL</b>; switch to CCB if <b>SCr &gt; 3 mg/dL</b>.</td><td>Lists <b>creatinine &gt; 2.8 mg/dL</b> as CI threshold + explains efferent dilation ↓ GFR.</td><td>Memorize <b>&gt; 3.0 mg/dL (slide)</b> and <b>&gt; 2.8 mg/dL (book)</b>; answer matches stem wording.</td></tr>
+<tr><td><b>PM-03</b><br/><span class='sub-note'>Contradiction</span></td><td>ARB &amp; Aliskiren Efficacy vs. ACEI</td><td>ARBs offer <b>more complete Ang-II inhibition</b>; aliskiren <b>comparable</b> to ACEIs/ARBs.</td><td>ARBs have <b>actions like ACEIs</b>; notes aliskiren is <b>less effective</b> than ACEIs/ARBs.</td><td>Follow lecture note for comparative stems; note ARB advantage is lack of bradykinin cough.</td></tr>
+<tr><td><b>PM-04</b><br/><span class='sub-note'>Contradiction</span></td><td>Pregnancy HTN Drug Priority</td><td>Ranks <b>α-methyldopa #1</b>, followed by nifedipine, labetalol/β-blocker, hydralazine.</td><td>States <b>labetalol has best safety record</b> for preexisting HTN (nifedipine 2nd, methyldopa 3rd).</td><td>Both methyldopa &amp; labetalol are safe first choices chronically; preeclampsia crisis = labetalol/hydralazine.</td></tr>
+<tr><td><b>PM-05</b><br/><span class='sub-note'>Scope Nuance</span></td><td>PCSK9i &amp; Cholestyramine Depth</td><td>Full profiles for <b>Alirocumab, Enlicitide (oral PCSK9i)</b>, pregnancy resin safety &amp; 1h/4–6h spacing.</td><td>Brief/placeholder PCSK9 heading; lists only Type IIa use &amp; steatorrhea/ADEK loss for resins.</td><td>Study slide details completely — Alirocumab &amp; cholestyramine spacing are high-frequency Qs.</td></tr>
+<tr><td><b>PM-06</b><br/><span class='sub-note'>Scope Nuance</span></td><td>Fibrate Adverse Effects</td><td>Stresses <b>cholesterol gallstones</b> &amp; <b>gemfibrozil + statin myopathy</b>.</td><td>Omits gallstones; lists <b>GI upset, LFT rise, statin myopathy &amp; skin rash</b>.</td><td>Know ALL 5: GI, gallstones, myopathy (esp. gemfibrozil+statin), ↑ LFTs, skin rash.</td></tr>
+<tr><td><b>PM-07</b><br/><span class='sub-note'>Scope Nuance</span></td><td>Nitrate-Free Window Duration</td><td>Names <b>ALDH2 bioactivation</b> &amp; exact <b>10–12 hours/day</b> nitrate-free interval.</td><td>Mentions aldehyde dehydrogenase &amp; a nitrate-free period without exact hours.</td><td>Quote <b>10–12 hours daily</b> (usually overnight) in all SAQs.</td></tr>
+<tr><td><b>PM-08</b><br/><span class='sub-note'>Scope Nuance</span></td><td>2nd-Line Anti-Anginals</td><td>Nicorandil <b>mouth ulcers</b>; Ranolazine late INa focus; Ivabradine phosphenes.</td><td>Omits mouth ulcers; Ranolazine 20% metabolic shift; <b>Ivabradine HR &lt; 50 bpm floor</b>.</td><td>Know Nicorandil = K⁺ opener + NO + mouth ulcers; Ranolazine = late INa + QT; Ivabradine HR ≥ 50.</td></tr>
+<tr><td><b>PM-09</b><br/><span class='sub-note'>Scope Nuance</span></td><td>HF β-Blocker Formulation</td><td>Specifies <b>Metoprolol succinate</b> (extended release) + bisoprolol + carvedilol.</td><td>Lists 'metoprolol' generically + socioeconomic ARNI affordability note.</td><td>Write <b>Metoprolol succinate</b> cleanly (alongside bisoprolol &amp; carvedilol).</td></tr>
+<tr><td><b>PM-10</b><br/><span class='sub-note'>Scope Nuance</span></td><td>Modern Heart Failure Updates</td><td>Adds <b>Vericiguat, HFmrEF/HFimpEF, ADHF 2×2 matrix, inotropes &amp; HF CIs</b> (NSAID/TZD/non-DHP).</td><td>Omits these modern additions; focuses on Digoxin PK &amp; 5-step Digibind protocol.</td><td>Combine both: slide 4-pillar/ADHF framework + Book Digoxin/Digibind &amp; ARNI 36 h.</td></tr>
+<tr><td><b>PM-11</b><br/><span class='sub-note'>Scope Nuance</span></td><td>Class 0 (Ivabradine) Placement</td><td>L6 teaches Classes I–IV + 'Other Agents'; Ivabradine taught in L4/L5.</td><td>Includes <b>Class 0 (Ivabradine)</b> directly in the Vaughan-Williams classification.</td><td>Remember Ivabradine = Class 0 If-blocker if listed in antiarrhythmic options.</td></tr>
+<tr><td><b>PM-12</b><br/><span class='sub-note'>Scope Nuance</span></td><td>GTN Acute Chest Pain Cutoff</td><td>Focuses on acute SL tablet/spray timing &amp; prophylaxis.</td><td>Highlights seeking urgent help if pain fails after <b>3 SL tablets over 15 minutes</b> (ACS).</td><td>Include 3 SL tablets / 15 min rule alongside PDE-5i CI &amp; expiry/expel precautions.</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">G4 · VARIANCES · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab is-active" href="#sheet-20" style="background:#B45309;color:#FFFFFF;">G · DOC/VAR</a></aside>
+</section>
+<section class="sheet" id="sheet-24" style="--accent-grp:#B45309;">
+  <div class="sheet-main">
+    <div class="sh-head">
+          <div>
+            <div class="sh-eyebrow">GROUPINGS 5 · INSTANT EXAM TRIGGER BUZZWORDS (16 HIGH-YIELD CLUES)</div>
+            <h1 class="sh-h1">See X → Pick Y Pharmacology Buzzwords Across Lectures 1–6</h1>
+          </div>
+          <div class="sh-pg">PAGE 24 OF 24</div>
+        </div><div class="sh-banner">Rapid final-night recall sheet uniting all <b>16 pathognomonic drug &amp; toxicity triggers</b> across Lectures 1–6 and the Pharmacology textbook (see Sheet 20 for exact numeric cutoffs &amp; antidote table).</div><div class="tbl-wrap"><table class="atlas-tbl"><colgroup><col style="width:40%;"/><col style="width:28%;"/><col style="width:32%;"/></colgroup><thead><tr><th>Exam Clue / Vignette Buzzword ('See X...')</th><th>Immediate Verified Pick ('→ Pick Y')</th><th>High-Yield Reason / Mechanism</th></tr></thead><tbody><tr><td>HTN + diabetic albuminuria (young or CKD &lt; 2.8–3.0)</td><td><b><span class="rk">ACEI (Captopril / Lisinopril)</span></b></td><td>Efferent dilation ↓ intraglomerular pressure</td></tr>
+<tr><td>ACEI-induced dry cough / angioedema switch</td><td><b><span class="rk">ARB (-sartan)</span></b> (wait 36 h for ARNI)</td><td>Blocks AT₁ without raising bradykinin</td></tr>
+<tr><td>Hypertensive emergency with renal impairment / post-op</td><td><b><span class="rk">Fenoldopam IV</span></b> (D₁) or Labetalol/Nitroprusside</td><td>Dilates afferent + efferent renal arterioles; CI glaucoma</td></tr>
+<tr><td>IV antihypertensive wrapped in opaque foil → cyanide</td><td><b><span class="rk">Sodium nitroprusside</span></b></td><td>Antidote: Na thiosulfate or hydroxocobalamin (Vit B12)</td></tr>
+<tr><td>Chronic vasodilator → SLE-like lupus (slow acetylator)</td><td><b><span class="rk">Hydralazine</span></b></td><td>Direct NO arteriodilator (+ hypertrichosis = Minoxidil)</td></tr>
+<tr><td>Pregnancy HTN → +Coombs autoimmune hemolytic anemia</td><td><b><span class="rk">α-Methyldopa</span></b> (false transmitter)</td><td>VMAT NE/5-HT/DA depletion depression = Reserpine</td></tr>
+<tr><td>Young anxious patient with BPH + HTN (1st dose syncope)</td><td><b><span class="rk">Prazosin / Doxazosin</span></b></td><td>Selective α₁ blockade; take first dose at bedtime</td></tr>
+<tr><td>High-potency LDL-C lowering mAb SC q2wk/mo (or oral)</td><td><b><span class="rk">Alirocumab</span></b> / Oral <b><span class="rk">Enlicitide</span></b></td><td>Inhibits PCSK9 → prevents LDL receptor degradation</td></tr>
+<tr><td>Hyperlipidemic pregnant woman OR on warfarin/digitalis</td><td><b><span class="rk">Cholestyramine</span></b> (1h before / 4–6h after)</td><td>Non-absorbed resin; also lowers ADEK vitamins &amp; ↑ TG</td></tr>
+<tr><td>Triglycerides ≥ 500 + history of gout or aspirin 30 min pre-dose</td><td>Avoid <b><span class="rk">Niacin</span></b> → use <b><span class="rk">Fenofibrate</span></b></td><td>Niacin inhibits HSL/↓ hepatic VLDL &amp; causes flushing + gout</td></tr>
+<tr><td>Variant (Prinzmetal) angina vs. Stable angina 1st choice</td><td>Variant: <b><span class="rk">CCB (Amlodipine/Diltiazem)</span></b> · Stable: <b><span class="rk">β-Blocker</span></b></td><td>β-blockers CI in variant (unopposed α₁ spasm)</td></tr>
+<tr><td>Anti-anginal causing painful mouth ulcers / QT without ↓ BP</td><td>Ulcers: <b><span class="rk">Nicorandil</span></b> · Late INa/QT: <b><span class="rk">Ranolazine</span></b></td><td>Ivabradine causes luminous visual phenomena (HR ≥ 50/70)</td></tr>
+<tr><td>HFrEF patient on spironolactone develops bilateral gynecomastia</td><td>Switch to <b><span class="rk">Eplerenone</span></b></td><td>Selective MRA without anti-androgenic binding</td></tr>
+<tr><td>HF + AF on furosemide → yellow vision + bigeminy</td><td><b><span class="rk">Digoxin toxicity</span></b> (precipitated by ↓ K⁺)</td><td>Treat: stop digoxin/loop, give K⁺, lidocaine, <b>Digibind</b></td></tr>
+<tr><td>Acute AVN-dependent SVT (&lt; 10 s t½, impending doom)</td><td><b><span class="rk">IV Adenosine</span></b> (blocked by caffeine/theophylline)</td><td>CI in asthma &amp; pulseless VT/VF (use defibrillation)</td></tr>
+<tr><td>Drug-induced Lupus + ↑ QT vs. Pulmonary Fibrosis + Blue Skin</td><td>Lupus: <b><span class="rk">Procainamide</span></b> · Fibrosis: <b><span class="rk">Amiodarone</span></b></td><td>Amiodarone t½ = 60–90 d (annual CXR, q6m LFTs, TFTs); TdP = MgSO₄</td></tr></tbody></table></div><div class="sh-foot"><span>CVS Pharmacology Master Summary · Lectures 1–6 + Textbook Reference · 100% Offline</span><span class="mono">G5 · BUZZWORDS · <a href="#sheet-01">↑ Cover Index</a></span></div>
+  </div>
+  <aside class="spine-rail" aria-label="Section Thumb Index"><a class="spine-tab" href="#sheet-02">L1 · HTN 1</a><a class="spine-tab" href="#sheet-05">L2 · HTN 2</a><a class="spine-tab" href="#sheet-08">L3 · LIPIDS</a><a class="spine-tab" href="#sheet-11">L4 · IHD</a><a class="spine-tab" href="#sheet-14">L5 · HF</a><a class="spine-tab" href="#sheet-17">L6 · ARRHYTH</a><a class="spine-tab is-active" href="#sheet-20" style="background:#B45309;color:#FFFFFF;">G · DOC/VAR</a></aside>
+</section>
+</main>
+<script>
+(function(){
+  const btnBlur = document.getElementById('btnBlur');
+  const btnBook = document.getElementById('btnBook');
+  const btnHideBook = document.getElementById('btnHideBook');
+  const sIn = document.getElementById('sInput');
+  const sCnt = document.getElementById('sCount');
+  let hits = [], hIdx = -1;
+
+  if(btnBlur) btnBlur.addEventListener('click', function(){
+    const on = document.body.classList.toggle('recall-blur');
+    btnBlur.classList.toggle('is-on', on);
+    btnBlur.textContent = on ? 'Blur: ON' : 'Blur: OFF';
+  });
+  document.getElementById('deck').addEventListener('click', function(e){
+    if(!document.body.classList.contains('recall-blur')) return;
+    const p = e.target.closest('.rk');
+    if(p) p.classList.toggle('peek');
+  });
+  if(btnBook) btnBook.addEventListener('click', function(){
+    const on = document.body.classList.toggle('highlight-book');
+    btnBook.classList.toggle('is-on', on);
+  });
+  if(btnHideBook) btnHideBook.addEventListener('click', function(){
+    const on = document.body.classList.toggle('hide-book');
+    btnHideBook.classList.toggle('is-on', on);
+  });
+
+  function clearSearch(){
+    document.querySelectorAll('mark.hit').forEach(function(m){
+      const p = m.parentNode;
+      if(p){ p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
+    });
+    hits = []; hIdx = -1;
+    if(sCnt) sCnt.textContent = '0/0';
+  }
+  function runSearch(q){
+    clearSearch();
+    q = (q || '').trim();
+    if(q.length < 2) return;
+    const ql = q.toLowerCase();
+    const deck = document.getElementById('deck');
+    const w = document.createTreeWalker(deck, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        const p = n.parentElement;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        if(['SCRIPT','STYLE','MARK','INPUT'].indexOf(p.tagName) !== -1 || p.closest('svg')) return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.toLowerCase().indexOf(ql) !== -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(node){
+      const v = node.nodeValue, low = v.toLowerCase();
+      let pos = 0, idx;
+      const frag = document.createDocumentFragment();
+      while((idx = low.indexOf(ql, pos)) !== -1){
+        if(idx > pos) frag.appendChild(document.createTextNode(v.slice(pos, idx)));
+        const mk = document.createElement('mark');
+        mk.className = 'hit';
+        mk.textContent = v.slice(idx, idx + q.length);
+        frag.appendChild(mk);
+        hits.push(mk);
+        pos = idx + q.length;
+      }
+      if(pos < v.length) frag.appendChild(document.createTextNode(v.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    if(hits.length) jumpHit(0);
+  }
+  function jumpHit(i){
+    if(!hits.length) return;
+    if(hIdx >= 0 && hits[hIdx]) hits[hIdx].classList.remove('cur');
+    hIdx = (i + hits.length) % hits.length;
+    hits[hIdx].classList.add('cur');
+    hits[hIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(sCnt) sCnt.textContent = (hIdx + 1) + '/' + hits.length;
+  }
+  let tmr = null;
+  if(sIn){
+    sIn.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ runSearch(sIn.value); }, 160); });
+    sIn.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); jumpHit(hIdx + (e.shiftKey ? -1 : 1)); }
+      if(e.key === 'Escape'){ sIn.value = ''; clearSearch(); }
+    });
+  }
+  document.getElementById('sPrev').addEventListener('click', function(){ jumpHit(hIdx - 1); });
+  document.getElementById('sNext').addEventListener('click', function(){ jumpHit(hIdx + 1); });
+  document.getElementById('sClr').addEventListener('click', function(){ if(sIn) sIn.value = ''; clearSearch(); });
+})();
+</script>
+</body>
+</html>

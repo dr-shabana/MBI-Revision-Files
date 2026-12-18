@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B6E7F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MBI Revision Hub" />
+  <title>MBI Revision Files — Interactive Study &amp; Exam Portal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B6E7F'/%3E%3Cpath d='M8 34h10l5-15 7 28 7-32 6 19h13' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>document.documentElement.className+=(document.documentElement.className?' ':'')+'js-on';</script>
+  <style>
+    :root {
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2F6;
+      --border: #D0D7DE;
+      --border-strong: #94A3B8;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #526071;
+      --accent: #0B6E7F;
+      --accent-soft: #E0F2F5;
+      --crimson: #9F1239;
+      --crimson-soft: #FFE4EA;
+      --ok: #0F766E;
+      --ok-soft: #CCFBF1;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font-sans: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0B1117;
+      --surface: #131B24;
+      --surface-2: #1B2633;
+      --border: #2B394A;
+      --border-strong: #475569;
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --muted: #94A3B8;
+      --accent: #22B8CF;
+      --accent-soft: #102A33;
+      --crimson: #FB7185;
+      --crimson-soft: #3B121E;
+      --ok: #2DD4BF;
+      --ok-soft: #0F2E2B;
+      --warn: #FBBF24;
+      --warn-soft: #33250B;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, a.btn, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    html:not(.js-on) .js-only { display: none !important; }
+    html.js-on .nojs-only { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.65rem max(1rem, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .brand-mark { color: #0B1117; }
+    .brand-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; color: var(--ink); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .btn-primary { color: #0B1117; }
+    .btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem max(1rem, env(safe-area-inset-left, 0px)) 2rem;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .spotlight {
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid var(--accent);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 1.1rem;
+      align-items: center;
+    }
+    .spot-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .spotlight h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .spotlight p {
+      margin: 0 0 0.85rem;
+      color: var(--ink-2);
+      font-size: 0.93rem;
+    }
+    .spot-ctas { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .kpi-box {
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.22rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .kpi-lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.15rem; }
+
+    .guide-acc {
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--ok);
+    }
+    .guide-acc summary {
+      padding: 0.72rem 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .guide-acc summary::-webkit-details-marker { display: none; }
+    .guide-acc summary::after {
+      content: "▸ Show Steps";
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ok);
+    }
+    .guide-acc[open] summary::after { content: "▾ Hide"; }
+    .guide-body {
+      padding: 0 1rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.75rem;
+    }
+    .guide-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+    .guide-step h3 { margin: 0 0 0.25rem; font-size: 0.88rem; color: var(--ink); }
+
+    .controls {
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .pill {
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      padding: 0.42rem 0.72rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .mod-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 1.15rem 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .mod-title { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+    .mod-code {
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--accent);
+    }
+    [data-theme="dark"] .mod-code { color: #0B1117; }
+    .mod-head h2 { margin: 0; font-size: 1.18rem; }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.85rem;
+    }
+    .res-card {
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .res-card.is-featured { border-top: 3px solid var(--accent); }
+    .res-card.is-pdf { border-top: 3px solid var(--crimson); }
+    .res-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-suite { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-app { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok); }
+    .badge-pdf { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+    .size-pill { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+    .res-card h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .res-desc { margin: 0; font-size: 0.85rem; color: var(--ink-2); flex: 1 1 auto; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .res-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+    .empty-msg {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 1rem auto 0;
+      padding: 1rem max(1rem, env(safe-area-inset-left, 0px)) 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    @media (max-width: 820px) {
+      .spotlight { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 520px) {
+      .res-grid { grid-template-columns: minmax(0, 1fr); }
+      .search-input { width: 100%; }
+      .btn { white-space: normal; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">MBI</div>
+        <div>
+          <div class="brand-title">MBI Revision Hub</div>
+          <div class="brand-sub">Offline-First Medical Revision Portal · iPad, iPhone, Android &amp; Desktop</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-sm" href="https://github.com/dr-shabana/MBI-Revision-Files" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <button id="themeToggle" type="button" class="btn btn-sm js-only" aria-label="Toggle Light and Dark mode">&#9790; Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Featured Launch Card -->
+    <section class="card spotlight" aria-labelledby="heroTitle">
+      <div>
+        <div class="spot-eyebrow">Featured Release · Ready on iPad Safari &amp; Offline</div>
+        <h1 id="heroTitle">Complete CVS Study Suite</h1>
+        <p>All <strong>41 cardiovascular lectures</strong>, <strong>1,292 five-option MCQs</strong>, <strong>345 SAQs with rubrics</strong>, <strong>6×60-mark mock exams</strong>, and <strong>229 past exam items</strong> unified into one offline workspace — full JavaScript timer, live filters, Blur mode, and local auto-save included.</p>
+        <div class="spot-ctas">
+          <a class="btn btn-primary" href="modules/cvs/CVS_Complete_Study_Suite.html">Open Complete CVS Study Suite</a>
+          <a class="btn" href="modules/cvs/CVS_Complete_Study_Suite.html" download="CVS_Complete_Study_Suite.html">Download HTML Copy (6.04 MB)</a>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-val">41</div><div class="kpi-lbl">Structured Lectures</div></div>
+        <div class="kpi-box"><div class="kpi-val">1,866</div><div class="kpi-lbl">Total Questions</div></div>
+        <div class="kpi-box"><div class="kpi-val">6×60m</div><div class="kpi-lbl">Mock Blueprints</div></div>
+        <div class="kpi-box"><div class="kpi-val">9 Files</div><div class="kpi-lbl">Web Apps &amp; PDFs</div></div>
+      </div>
+    </section>
+
+    <!-- iPad / iPhone / Android Offline Usage Card -->
+    <details class="card guide-acc">
+      <summary>How to Open &amp; Use Offline on iPad, iPhone, Android &amp; Laptop</summary>
+      <div class="guide-body">
+        <div class="guide-step">
+          <h3>iPad &amp; iPhone (Safari — Best Experience)</h3>
+          Open the link above directly in <strong>Safari</strong> (do not tap raw HTML files inside GitHub's code view). Tap <strong>Share (↑) → Add to Home Screen</strong> to keep the portal available like a native offline app.
+        </div>
+        <div class="guide-step">
+          <h3>Downloaded HTML Files on iPad</h3>
+          Apple's Files/WhatsApp previewer disables JavaScript. Use the <strong>Open Live</strong> buttons here for 100% interactive mode, or tap <strong>Share (↑) → Microsoft Edge / Documents by Readdle</strong> on downloaded files.
+        </div>
+        <div class="guide-step">
+          <h3>Saving Your Progress Offline</h3>
+          Your answers, blur progress, and mock scores auto-save in Safari/Chrome. Use the in-app <strong>Save</strong> button anytime to export one self-contained backup file or transfer via Sync Code.
+        </div>
+      </div>
+    </details>
+
+    <!-- Filter & Search Controls -->
+    <section class="card controls js-only" aria-label="Filter study modules and resources">
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+        <div class="pill-row" id="modPills"></div>
+        <div class="pill-row" id="typePills">
+          <button type="button" class="pill active" data-type="all">All Types (9)</button>
+          <button type="button" class="pill" data-type="html">Interactive Apps (7)</button>
+          <button type="button" class="pill" data-type="pdf">Printable PDFs (2)</button>
+        </div>
+      </div>
+      <input id="hubSearch" class="search-input" type="search" placeholder="Filter files (e.g., pharmacology, MCQ, PDF)..." aria-label="Filter revision files" />
+    </section>
+
+    <!-- Dynamic + Static Fallback Modules Container -->
+    <div id="modulesRoot">
+      <section aria-labelledby="mod-cvs-heading">
+        <div class="mod-head">
+          <div class="mod-title">
+            <span class="mod-code">CVS</span>
+            <h2 id="mod-cvs-heading">Cardiovascular System — Complete Study Library</h2>
+          </div>
+          <span class="mono" style="font-size:0.8rem;color:var(--muted);">41 Lectures · 1,866 Questions · 9 Resources</span>
+        </div>
+        <div class="res-grid">
+          <article class="card res-card is-featured">
+            <div class="res-meta"><span class="badge badge-suite">All-in-One Suite</span><span class="size-pill">6.04 MB</span></div>
+            <h3>Complete CVS Study Suite (All-in-One)</h3>
+            <p class="res-desc">Recommended single file combining Revision Atlas, MCQ Bank, SAQ Bank, Exam Simulator, and Past Exams with unified progress saving.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Complete_Study_Suite.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Complete_Study_Suite.html" download="CVS_Complete_Study_Suite.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">0.87 MB</span></div>
+            <h3>Final Revision Master Atlas</h3>
+            <p class="res-desc">41 structured lecture summaries, master cheat sheet numbers, 8 comparison matrices, 12 adaptive vector SVGs, and Active-Recall Blur mode.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Final_Revision_Master.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Final_Revision_Master.html" download="CVS_Final_Revision_Master.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">3.13 MB</span></div>
+            <h3>5-Option MCQ Bank (1,292 Questions)</h3>
+            <p class="res-desc">1,292 five-option (A–E) MCQs across all 41 lectures with instant rationales, distractor exam traps, department filters, and print keys.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Final_MCQ_Bank.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Final_MCQ_Bank.html" download="CVS_Final_MCQ_Bank.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">0.92 MB</span></div>
+            <h3>2-Mark SAQ &amp; Essay Bank (345 Questions)</h3>
+            <p class="res-desc">345 structured written SAQs with live keyword-hit pills, clickable 0.5/1.0-mark rubrics (2.0 total), and lined printable booklets.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Final_SAQ_Bank.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Final_SAQ_Bank.html" download="CVS_Final_SAQ_Bank.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">2.08 MB</span></div>
+            <h3>60-Mark Final Exam Simulator</h3>
+            <p class="res-desc">6 zero-overlap 60-mark mock blueprints (40 MCQs + 10 SAQs), Core Mastery preset, custom generator, 90-min timer, and interactive rubric grading.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Final_Exam_Simulator.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Final_Exam_Simulator.html" download="CVS_Final_Exam_Simulator.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">0.69 MB</span></div>
+            <h3>Past Exams Master Hub (229 Questions)</h3>
+            <p class="res-desc">211 past &amp; recalled 5-option MCQs plus 18 written SAQs with transparent key verification audits, repeat flags, and timed practice.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Past_Exams_Master.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Past_Exams_Master.html" download="CVS_Past_Exams_Master.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card">
+            <div class="res-meta"><span class="badge badge-app">Interactive Web App</span><span class="size-pill">0.16 MB</span></div>
+            <h3>Pharmacology Master Summary (Interactive Atlas)</h3>
+            <p class="res-desc">24-sheet landscape pharmacology reference atlas covering Lectures 1–6 + textbook additions, 4 schematics, 12 variances, and Recall Blur.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Pharmacology_Master_Summary.html">Open Live</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Pharmacology_Master_Summary.html" download="CVS_Pharmacology_Master_Summary.html">Download</a>
+            </div>
+          </article>
+          <article class="card res-card is-pdf">
+            <div class="res-meta"><span class="badge badge-pdf">Printable PDF</span><span class="size-pill">1.54 MB</span></div>
+            <h3>Pharmacology Master Summary (Printable PDF)</h3>
+            <p class="res-desc">24-page hyperlinked Landscape A4 PDF with clickable cover mind-map, right-edge thumb-index spine, 4 vector diagrams, and buzzwords sheet.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Pharmacology_Master_Summary.pdf">Open PDF</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Pharmacology_Master_Summary.pdf" download="CVS_Pharmacology_Master_Summary.pdf">Download</a>
+            </div>
+          </article>
+          <article class="card res-card is-pdf">
+            <div class="res-meta"><span class="badge badge-pdf">Printable PDF</span><span class="size-pill">14.24 MB</span></div>
+            <h3>Source Variances &amp; Nuances Visual Guide (PDF)</h3>
+            <p class="res-desc">35-page illustrated guide documenting numerical discrepancies and scope nuances across lectures and textbooks with crisp source crops.</p>
+            <div class="res-actions">
+              <a class="btn btn-sm btn-primary" href="modules/cvs/CVS_Source_Variances_and_Nuances_Guide.pdf">Open PDF</a>
+              <a class="btn btn-sm" href="modules/cvs/CVS_Source_Variances_and_Nuances_Guide.pdf" download="CVS_Source_Variances_and_Nuances_Guide.pdf">Download</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>MBI Revision Files · Future study modules added to <code>modules/</code> automatically appear here.</span>
+    <span id="swStatus" class="mono">Offline cache ready when served online</span>
+  </footer>
+
+  <script>
+  (function () {
+    const THEME_KEY = 'mbi_hub_theme';
+    const mem = Object.create(null);
+    let hasLS = false;
+    try { window.localStorage.setItem('__mbi_t', '1'); window.localStorage.removeItem('__mbi_t'); hasLS = true; } catch (e) {}
+    function getStore(k) {
+      if (hasLS) { try { return window.localStorage.getItem(k); } catch (e) {} }
+      return mem[k] || null;
+    }
+    function setStore(k, v) {
+      mem[k] = String(v);
+      if (hasLS) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+    }
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.textContent = t === 'dark' ? '\u2600 Light' : '\u263E Dark';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      }
+    }
+    applyTheme(getStore(THEME_KEY) || 'light');
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setStore(THEME_KEY, next);
+        applyTheme(next);
+      });
+    }
+
+    const DEFAULT_REGISTRY = {
+      modules: [
+        {
+          id: "cvs",
+          code: "CVS",
+          title: "Cardiovascular System",
+          stats: { lectures: 41, questions: 1866 },
+          resources: [
+            { title: "Complete CVS Study Suite (All-in-One)", category: "All-in-One Suite", kind: "html", featured: true, path: "modules/cvs/CVS_Complete_Study_Suite.html", sizeLabel: "6.04 MB", description: "Recommended single file combining Revision Atlas, MCQ Bank, SAQ Bank, Exam Simulator, and Past Exams with unified progress saving.", tags: ["All-in-One", "iPad Ready", "Auto-Save", "Offline"] },
+            { title: "Final Revision Master Atlas", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Final_Revision_Master.html", sizeLabel: "0.87 MB", description: "41 structured lecture summaries, master cheat sheet numbers, 8 comparison matrices, 12 adaptive vector SVGs, and Active-Recall Blur mode.", tags: ["41 Lectures", "12 SVGs", "Recall Blur"] },
+            { title: "5-Option MCQ Bank (1,292 Questions)", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Final_MCQ_Bank.html", sizeLabel: "3.13 MB", description: "1,292 five-option (A–E) MCQs across all 41 lectures with instant rationales, distractor exam traps, department filters, and print keys.", tags: ["1,292 MCQs", "A–E Options", "Exam Traps"] },
+            { title: "2-Mark SAQ & Essay Bank (345 Questions)", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Final_SAQ_Bank.html", sizeLabel: "0.92 MB", description: "345 structured written SAQs with live keyword-hit pills, clickable 0.5/1.0-mark rubrics (2.0 total), and lined printable booklets.", tags: ["345 SAQs", "2.0-Mark Rubrics", "Keyword Check"] },
+            { title: "60-Mark Final Exam Simulator", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Final_Exam_Simulator.html", sizeLabel: "2.08 MB", description: "6 zero-overlap 60-mark mock blueprints (40 MCQs + 10 SAQs), Core Mastery preset, custom generator, 90-min timer, and interactive rubric grading.", tags: ["6 Mock Exams", "90-Min Timer", "/60 Score"] },
+            { title: "Past Exams Master Hub (229 Questions)", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Past_Exams_Master.html", sizeLabel: "0.69 MB", description: "211 past & recalled 5-option MCQs plus 18 written SAQs with transparent key verification audits, repeat flags, and timed practice.", tags: ["211 MCQs", "18 SAQs", "Key Audited"] },
+            { title: "Pharmacology Master Summary (Interactive Atlas)", category: "Interactive Web App", kind: "html", path: "modules/cvs/CVS_Pharmacology_Master_Summary.html", sizeLabel: "0.16 MB", description: "24-sheet landscape pharmacology reference atlas covering Lectures 1–6 + textbook additions, 4 schematics, 12 variances, and Recall Blur.", tags: ["24 Sheets", "4 Schematics", "Blur Mode"] },
+            { title: "Pharmacology Master Summary (Printable PDF)", category: "Printable PDF", kind: "pdf", path: "modules/cvs/CVS_Pharmacology_Master_Summary.pdf", sizeLabel: "1.54 MB", description: "24-page hyperlinked Landscape A4 PDF with clickable cover mind-map, right-edge thumb-index spine, 4 vector diagrams, and buzzwords sheet.", tags: ["24 Pages", "Hyperlinked PDF", "Landscape A4"] },
+            { title: "Source Variances & Nuances Visual Guide (PDF)", category: "Printable PDF", kind: "pdf", path: "modules/cvs/CVS_Source_Variances_and_Nuances_Guide.pdf", sizeLabel: "14.24 MB", description: "35-page illustrated guide documenting numerical discrepancies and scope nuances across lectures and textbooks with crisp source crops.", tags: ["35 Pages", "Side-by-Side Crops", "Printable PDF"] }
+          ]
+        }
+      ]
+    };
+
+    let registry = DEFAULT_REGISTRY;
+    let activeMod = 'all';
+    let activeType = 'all';
+    let query = '';
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderModulePills() {
+      const box = document.getElementById('modPills');
+      if (!box) return;
+      const mods = registry.modules || [];
+      let h = '<button type="button" class="pill ' + (activeMod === 'all' ? 'active' : '') + '" data-mod="all">All Modules (' + mods.length + ')</button>';
+      mods.forEach(function (m) {
+        h += '<button type="button" class="pill ' + (activeMod === m.id ? 'active' : '') + '" data-mod="' + esc(m.id) + '">' + esc(m.code) + ' · ' + esc(m.title) + '</button>';
+      });
+      box.innerHTML = h;
+      box.querySelectorAll('button[data-mod]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMod = btn.getAttribute('data-mod');
+          renderModulePills();
+          renderModules();
+        });
+      });
+    }
+
+    function renderModules() {
+      const root = document.getElementById('modulesRoot');
+      if (!root) return;
+      const ql = query.trim().toLowerCase();
+      const mods = (registry.modules || []).filter(function (m) { return activeMod === 'all' || m.id === activeMod; });
+      const blocks = [];
+
+      mods.forEach(function (m) {
+        const res = (m.resources || []).filter(function (r) {
+          if (activeType !== 'all' && r.kind !== activeType) return false;
+          if (!ql) return true;
+          const hay = [m.code, m.title, r.title, r.category, r.description].concat(r.tags || []).join(' ').toLowerCase();
+          return hay.indexOf(ql) !== -1;
+        });
+        if (!res.length) return;
+
+        const cards = res.map(function (r) {
+          const cardCls = 'card res-card' + (r.featured ? ' is-featured' : '') + (r.kind === 'pdf' ? ' is-pdf' : '');
+          const badgeCls = r.featured ? 'badge-suite' : (r.kind === 'pdf' ? 'badge-pdf' : 'badge-app');
+          const openLabel = r.kind === 'pdf' ? 'Open PDF' : 'Open Live';
+          const fname = r.path.split('/').pop();
+          const tagsHtml = (r.tags || []).length
+            ? '<div class="tag-row">' + r.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>'
+            : '';
+          return '<article class="' + cardCls + '">' +
+            '<div class="res-meta"><span class="badge ' + badgeCls + '">' + esc(r.category) + '</span><span class="size-pill">' + esc(r.sizeLabel) + '</span></div>' +
+            '<h3>' + esc(r.title) + '</h3>' +
+            '<p class="res-desc">' + esc(r.description) + '</p>' +
+            tagsHtml +
+            '<div class="res-actions">' +
+              '<a class="btn btn-sm btn-primary" href="' + esc(r.path) + '">' + openLabel + '</a>' +
+              '<a class="btn btn-sm" href="' + esc(r.path) + '" download="' + esc(fname) + '">Download</a>' +
+            '</div></article>';
+        }).join('');
+
+        const metaTxt = m.stats ? ((m.stats.lectures || 0) + ' Lectures · ' + (m.stats.questions || 0).toLocaleString() + ' Questions · ' + res.length + ' Shown') : (res.length + ' Files');
+        blocks.push(
+          '<section aria-labelledby="mod-' + esc(m.id) + '-h">' +
+            '<div class="mod-head">' +
+              '<div class="mod-title"><span class="mod-code">' + esc(m.code) + '</span><h2 id="mod-' + esc(m.id) + '-h">' + esc(m.title) + '</h2></div>' +
+              '<span class="mono" style="font-size:0.8rem;color:var(--muted);">' + esc(metaTxt) + '</span>' +
+            '</div>' +
+            '<div class="res-grid">' + cards + '</div>' +
+          '</section>'
+        );
+      });
+
+      root.innerHTML = blocks.length ? blocks.join('') : '<div class="card empty-msg">No revision files match your current filter. Clear search or choose All Types.</div>';
+    }
+
+    document.querySelectorAll('#typePills button[data-type]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeType = btn.getAttribute('data-type');
+        document.querySelectorAll('#typePills button[data-type]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderModules();
+      });
+    });
+
+    const searchEl = document.getElementById('hubSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', function (e) {
+        query = e.target.value || '';
+        renderModules();
+      });
+    }
+
+    renderModulePills();
+    renderModules();
+
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch('./modules.json', { cache: 'no-cache' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.modules)) {
+            registry = data;
+            renderModulePills();
+            renderModules();
+          }
+        }).catch(function () {});
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').then(function () {
+          const st = document.getElementById('swStatus');
+          if (st) st.textContent = 'Offline Service Worker active';
+        }).catch(function () {});
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
