@@ -25,6 +25,24 @@ Interactive, offline-ready medical revision portal and study archive accessible 
 
 ---
 
+## Respiratory System (`RS`) — Complete Study Bundle
+
+| File | Type | Size | Open Interactive | Direct Download |
+| :--- | :--- | :--- | :--- | :--- |
+| **Complete RS Study Suite (All-in-One)** | Suite App | `4.00 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Complete_Study_Suite.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Complete_Study_Suite.html) |
+| **Final Revision Master Atlas** (34 Units, SVGs, Blur Mode) | Web App | `4.00 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Final_Revision_Master.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Final_Revision_Master.html) |
+| **5-Option MCQ Bank** (1,020 Balanced MCQs + Traps) | Web App | `4.59 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Final_MCQ_Bank.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Final_MCQ_Bank.html) |
+| **2-Mark SAQ & Essay Bank** (298 SAQs + 2.0-Mark Rubrics) | Web App | `3.26 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Final_SAQ_Bank.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Final_SAQ_Bank.html) |
+| **60-Mark Final Exam Simulator** (6×60-Mark Mock Blueprints) | Web App | `3.26 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Final_Exam_Simulator.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Final_Exam_Simulator.html) |
+| **Core High-Yield Master Hub** (71 MCQs + 24 Essays + 70 Drills) | Web App | `3.26 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Core_High_Yield_Master_Hub.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Core_High_Yield_Master_Hub.html) |
+| **Pharmacology Master Summary** (26-Sheet Atlas + 4 SVGs) | Web App | `0.16 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Pharmacology_Master_Summary.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Pharmacology_Master_Summary.html) |
+| **Pharmacology Master Summary (Printable)** | PDF (26 pp) | `1.83 MB` | [Open PDF](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Pharmacology_Master_Summary.pdf) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Pharmacology_Master_Summary.pdf) |
+| **Source Variances & Nuances Visual Guide** | PDF (24 pp) | `2.25 MB` | [Open PDF](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Source_Variances_and_Nuances_Guide.pdf) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Source_Variances_and_Nuances_Guide.pdf) |
+| **34-Unit Visual Mental-Map & SAQ Skeleton Atlas** (HTML) | Web App | `1.19 MB` | [Open Live](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.html) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.html) |
+| **34-Unit Visual Mental-Map & SAQ Skeleton Atlas** (Printable) | PDF (72 pp) | `5.44 MB` | [Open PDF](https://dr-shabana.github.io/MBI-Revision-Files/modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.pdf) | [Download](https://raw.githubusercontent.com/dr-shabana/MBI-Revision-Files/main/modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.pdf) |
+
+---
+
 ## How Colleagues Use These Files on Any Device
 
 - **iPad & iPhone (Recommended):** Open `https://dr-shabana.github.io/MBI-Revision-Files/` in **Safari** and tap **Share (`↑`) → Add to Home Screen**. All opened interactive apps and PDFs cache automatically for offline study, and progress auto-saves locally.

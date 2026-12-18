@@ -172,6 +172,174 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rs",
+      "code": "RS",
+      "title": "Respiratory System",
+      "subtitle": "Anatomy & Embryology · Histology · Physiology · Pathology · Parasitology · Microbiology · Pharmacology · Biochemistry · Clinical/PBL",
+      "badge": "Complete Bundle",
+      "accent": "#24695B",
+      "accentDark": "#53C2A6",
+      "stats": {
+        "lectures": 34,
+        "questions": 1318,
+        "mockExams": 6,
+        "pdfGuides": 3
+      },
+      "featured": {
+        "title": "Complete RS Study Suite (All-in-One Offline)",
+        "path": "modules/rs/RS_Complete_Study_Suite.html",
+        "sizeLabel": "4.00 MB",
+        "description": "Unified 5-in-1 study app merging all 34 respiratory units (32 lectures + 2 clinical PBL cases), 1,020 five-option MCQs, 298 SAQs, 6×60-mark mock exams, and Core High-Yield Master Hub — with Atelier Ink/Parchment mode, Recall Blur, in-file Save/Sync codes, and Pure-CSS iPad Quick Look fallback."
+      },
+      "resources": [
+        {
+          "title": "Complete RS Study Suite (All-in-One)",
+          "category": "All-in-One Suite",
+          "kind": "html",
+          "featured": true,
+          "path": "modules/rs/RS_Complete_Study_Suite.html",
+          "sizeLabel": "4.00 MB",
+          "description": "Recommended single file combining Revision Atlas, MCQ Bank, SAQ Bank, Exam Simulator, and Core High-Yield Hub with unified offline progress saving.",
+          "tags": [
+            "All-in-One",
+            "iPad Ready",
+            "Auto-Save",
+            "Offline"
+          ]
+        },
+        {
+          "title": "Final Revision Master Atlas",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Final_Revision_Master.html",
+          "sizeLabel": "4.00 MB",
+          "description": "34 structured lecture & PBL summaries, master cheat-sheet numbers, 10 comparison matrices, 58 buzzwords, adaptive vector SVGs, and Active-Recall Blur mode.",
+          "tags": [
+            "34 Units",
+            "Vector SVGs",
+            "Recall Blur"
+          ]
+        },
+        {
+          "title": "5-Option MCQ Bank (1,020 Questions)",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Final_MCQ_Bank.html",
+          "sizeLabel": "4.59 MB",
+          "description": "1,020 five-option (A–E) MCQs with exact 20% balanced keys, crisp rationales, #1 distractor exam traps, department filters, Focus 1-by-1 mode, and print keys.",
+          "tags": [
+            "1,020 MCQs",
+            "A–E Balanced",
+            "Exam Traps"
+          ]
+        },
+        {
+          "title": "2-Mark SAQ & Essay Bank (298 Questions)",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Final_SAQ_Bank.html",
+          "sizeLabel": "3.26 MB",
+          "description": "298 structured written SAQs with command verbs, live keyword-hit pills, clickable 0.5/1.0-mark rubrics (2.0 total), and dual printable booklets.",
+          "tags": [
+            "298 SAQs",
+            "2.0-Mark Rubrics",
+            "Keyword Check"
+          ]
+        },
+        {
+          "title": "60-Mark Final Exam Simulator",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Final_Exam_Simulator.html",
+          "sizeLabel": "3.26 MB",
+          "description": "6 zero-overlap 60-mark mock blueprints (40 MCQs + 10 SAQs), Core Replica set, custom builder, 90-min timer, and interactive rubric grading.",
+          "tags": [
+            "6 Mock Exams",
+            "90-Min Timer",
+            "/60 Score"
+          ]
+        },
+        {
+          "title": "Core High-Yield Master Hub",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Core_High_Yield_Master_Hub.html",
+          "sizeLabel": "3.26 MB",
+          "description": "71 core MCQs, 24 core essays, and 70 bonus drills paired with yield chart, verified key audit log, and instant explanation reveals.",
+          "tags": [
+            "71 Core MCQs",
+            "24 Essays",
+            "Key Audited"
+          ]
+        },
+        {
+          "title": "Pharmacology Master Summary (Interactive Atlas)",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Pharmacology_Master_Summary.html",
+          "sizeLabel": "0.16 MB",
+          "description": "26-sheet landscape pharmacology reference atlas covering Asthma/GINA 2024, Antibacterials, Anti-TB (RIPE/NAT2/LTBI), Cough/O2, 4 SVGs, and 23 verified corrections.",
+          "tags": [
+            "26 Sheets",
+            "4 Schematics",
+            "Blur Tables"
+          ]
+        },
+        {
+          "title": "Pharmacology Master Summary (Printable PDF)",
+          "category": "Printable PDF",
+          "kind": "pdf",
+          "path": "modules/rs/RS_Pharmacology_Master_Summary.pdf",
+          "sizeLabel": "1.83 MB",
+          "description": "26-page hyperlinked Landscape A4 PDF with clickable cover grid, right-edge thumb-index spine, 4 vector diagrams, 23 audited corrections, and buzzwords.",
+          "tags": [
+            "26 Pages",
+            "Hyperlinked PDF",
+            "Landscape A4"
+          ]
+        },
+        {
+          "title": "Source Variances & Nuances Visual Guide (PDF)",
+          "category": "Printable PDF",
+          "kind": "pdf",
+          "path": "modules/rs/RS_Source_Variances_and_Nuances_Guide.pdf",
+          "sizeLabel": "2.25 MB",
+          "description": "24-page illustrated guide cataloguing 106 internal discrepancies and 24 side-by-side clean cropped visual proof cards with exact page references.",
+          "tags": [
+            "24 Pages",
+            "106 Records",
+            "Visual Proofs"
+          ]
+        },
+        {
+          "title": "34-Unit Visual Mental-Map & SAQ Skeleton Atlas (HTML)",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.html",
+          "sizeLabel": "1.19 MB",
+          "description": "34 bespoke subject schematics paired with Twin-Concept contrast cards, 298 SAQ bullet-skeletons, 90-second Blank-Page Trainer, Diagram Blur, and a 7-day study checklist.",
+          "tags": [
+            "34 SVGs",
+            "298 SAQ Skeletons",
+            "90s Trainer"
+          ]
+        },
+        {
+          "title": "34-Unit Visual Mental-Map & SAQ Skeleton Atlas (PDF)",
+          "category": "Printable PDF",
+          "kind": "pdf",
+          "path": "modules/rs/RS_Visual_Mental_Map_SAQ_Atlas.pdf",
+          "sizeLabel": "5.44 MB",
+          "description": "72-page hyperlinked Landscape A4 Atlas with clickable radial cover mind-map, 7-day study plan, Priority SAQ trigger index, and 2-page visual + SAQ spreads for all 34 units.",
+          "tags": [
+            "72 Pages",
+            "Hyperlinked PDF",
+            "Landscape A4"
+          ]
+        }
+      ]
     }
   ]
 }

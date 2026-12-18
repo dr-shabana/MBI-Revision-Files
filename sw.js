@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mbi-revision-hub-v1';
+const CACHE_NAME = 'mbi-revision-hub-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
