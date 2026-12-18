@@ -17,7 +17,7 @@
         "lectures": 41,
         "questions": 1866,
         "mockExams": 6,
-        "pdfGuides": 2
+        "pdfGuides": 3
       },
       "featured": {
         "title": "Complete CVS Study Suite (All-in-One Offline)",
@@ -34,7 +34,12 @@
           "path": "modules/cvs/CVS_Complete_Study_Suite.html",
           "sizeLabel": "6.04 MB",
           "description": "Recommended single file combining Revision Atlas, MCQ Bank, SAQ Bank, Exam Simulator, and Past Exams with unified progress saving.",
-          "tags": ["All-in-One", "iPad Ready", "Auto-Save", "Offline"]
+          "tags": [
+            "All-in-One",
+            "iPad Ready",
+            "Auto-Save",
+            "Offline"
+          ]
         },
         {
           "title": "Final Revision Master Atlas",
@@ -43,7 +48,11 @@
           "path": "modules/cvs/CVS_Final_Revision_Master.html",
           "sizeLabel": "0.87 MB",
           "description": "41 structured lecture summaries, master cheat sheet numbers, 8 comparison matrices, 12 adaptive vector SVGs, and Active-Recall Blur mode.",
-          "tags": ["41 Lectures", "12 SVGs", "Recall Blur"]
+          "tags": [
+            "41 Lectures",
+            "12 SVGs",
+            "Recall Blur"
+          ]
         },
         {
           "title": "5-Option MCQ Bank (1,292 Questions)",
@@ -52,7 +61,11 @@
           "path": "modules/cvs/CVS_Final_MCQ_Bank.html",
           "sizeLabel": "3.13 MB",
           "description": "1,292 five-option (A–E) MCQs across all 41 lectures with instant rationales, distractor exam traps, department filters, and print keys.",
-          "tags": ["1,292 MCQs", "A–E Options", "Exam Traps"]
+          "tags": [
+            "1,292 MCQs",
+            "A–E Options",
+            "Exam Traps"
+          ]
         },
         {
           "title": "2-Mark SAQ & Essay Bank (345 Questions)",
@@ -61,7 +74,11 @@
           "path": "modules/cvs/CVS_Final_SAQ_Bank.html",
           "sizeLabel": "0.92 MB",
           "description": "345 structured written SAQs with live keyword-hit pills, clickable 0.5/1.0-mark rubrics (2.0 total), and lined printable booklets.",
-          "tags": ["345 SAQs", "2.0-Mark Rubrics", "Keyword Check"]
+          "tags": [
+            "345 SAQs",
+            "2.0-Mark Rubrics",
+            "Keyword Check"
+          ]
         },
         {
           "title": "60-Mark Final Exam Simulator",
@@ -70,7 +87,11 @@
           "path": "modules/cvs/CVS_Final_Exam_Simulator.html",
           "sizeLabel": "2.08 MB",
           "description": "6 zero-overlap 60-mark mock blueprints (40 MCQs + 10 SAQs), Core Mastery preset, custom generator, 90-min timer, and interactive rubric grading.",
-          "tags": ["6 Mock Exams", "90-Min Timer", "/60 Score"]
+          "tags": [
+            "6 Mock Exams",
+            "90-Min Timer",
+            "/60 Score"
+          ]
         },
         {
           "title": "Past Exams Master Hub (229 Questions)",
@@ -79,7 +100,11 @@
           "path": "modules/cvs/CVS_Past_Exams_Master.html",
           "sizeLabel": "0.69 MB",
           "description": "211 past & recalled 5-option MCQs plus 18 written SAQs with transparent key verification audits, repeat flags, and timed practice.",
-          "tags": ["211 MCQs", "18 SAQs", "Key Audited"]
+          "tags": [
+            "211 MCQs",
+            "18 SAQs",
+            "Key Audited"
+          ]
         },
         {
           "title": "Pharmacology Master Summary (Interactive Atlas)",
@@ -88,7 +113,11 @@
           "path": "modules/cvs/CVS_Pharmacology_Master_Summary.html",
           "sizeLabel": "0.16 MB",
           "description": "24-sheet landscape pharmacology reference atlas covering Lectures 1–6 + textbook additions, 4 schematics, 12 variances, and Recall Blur.",
-          "tags": ["24 Sheets", "4 Schematics", "Blur Mode"]
+          "tags": [
+            "24 Sheets",
+            "4 Schematics",
+            "Blur Mode"
+          ]
         },
         {
           "title": "Pharmacology Master Summary (Printable PDF)",
@@ -97,7 +126,11 @@
           "path": "modules/cvs/CVS_Pharmacology_Master_Summary.pdf",
           "sizeLabel": "1.54 MB",
           "description": "24-page hyperlinked Landscape A4 PDF with clickable cover mind-map, right-edge thumb-index spine, 4 vector diagrams, and buzzwords sheet.",
-          "tags": ["24 Pages", "Hyperlinked PDF", "Landscape A4"]
+          "tags": [
+            "24 Pages",
+            "Hyperlinked PDF",
+            "Landscape A4"
+          ]
         },
         {
           "title": "Source Variances & Nuances Visual Guide (PDF)",
@@ -106,7 +139,37 @@
           "path": "modules/cvs/CVS_Source_Variances_and_Nuances_Guide.pdf",
           "sizeLabel": "14.24 MB",
           "description": "35-page illustrated guide documenting numerical discrepancies and scope nuances across lectures and textbooks with crisp source crops.",
-          "tags": ["35 Pages", "Side-by-Side Crops", "Printable PDF"]
+          "tags": [
+            "35 Pages",
+            "Side-by-Side Crops",
+            "Printable PDF"
+          ]
+        },
+        {
+          "title": "41-Lecture Visual Mental-Map & SAQ Skeleton Atlas (HTML)",
+          "category": "Interactive Web App",
+          "kind": "html",
+          "path": "modules/cvs/CVS_Visual_Mental_Map_SAQ_Atlas.html",
+          "sizeLabel": "1.15 MB",
+          "description": "41 bespoke subject schematics paired with Zero-Mixup trap strips, 363 command-verb SAQ skeletons, 90-second Blank-Page Trainer, Diagram Label Blur, and a 3.5-day sprint checklist.",
+          "tags": [
+            "41 SVGs",
+            "363 SAQ Skeletons",
+            "90s Trainer"
+          ]
+        },
+        {
+          "title": "41-Lecture Visual Mental-Map & SAQ Skeleton Atlas (PDF)",
+          "category": "Printable PDF",
+          "kind": "pdf",
+          "path": "modules/cvs/CVS_Visual_Mental_Map_SAQ_Atlas.pdf",
+          "sizeLabel": "4.44 MB",
+          "description": "86-page hyperlinked Landscape A4 Atlas with clickable cover mind-map, 3.5-day sprint schedule, 58 Priority SAQ trigger index, and 2-page visual + SAQ spreads for all 41 lectures.",
+          "tags": [
+            "86 Pages",
+            "Hyperlinked PDF",
+            "Landscape A4"
+          ]
         }
       ]
     }
